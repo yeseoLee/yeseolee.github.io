@@ -5,24 +5,6 @@
 #   display  — 배지와 카테고리 페이지 제목
 #   desc     — 카테고리 페이지 설명
 #   color/bg — 배지 글자색/배경색
-"네이버 부스트캠프 AI Tech 7기":
-  slug: boostcamp
-  display: 부스트캠프 AI Tech
-  desc: 네이버 부스트캠프 AI Tech 7기 학습과 프로젝트 기록
-  color: "#059669"
-  bg: "#d1fae5"
-"Text Analytics":
-  slug: text-analytics
-  display: Text Analytics
-  desc: 텍스트 분석과 자연어 처리 공부
-  color: "#2563eb"
-  bg: "#dbeafe"
-"논문읽기":
-  slug: papers
-  display: 논문읽기
-  desc: 인공지능 논문 리뷰
-  color: "#7c3aed"
-  bg: "#ede9fe"
 "생각":
   slug: thoughts
   display: 생각
@@ -41,6 +23,24 @@
   desc: 소프트웨어 개발 기록
   color: "#0e7490"
   bg: "#cffafe"
+"네이버 부스트캠프 AI Tech 7기":
+  slug: boostcamp
+  display: 부스트캠프 AI Tech
+  desc: 네이버 부스트캠프 AI Tech 7기 학습과 프로젝트 기록
+  color: "#059669"
+  bg: "#d1fae5"
+"Text Analytics":
+  slug: text-analytics
+  display: Text Analytics
+  desc: 텍스트 분석과 자연어 처리 공부
+  color: "#2563eb"
+  bg: "#dbeafe"
+"논문읽기":
+  slug: papers
+  display: 논문읽기
+  desc: 인공지능 논문 리뷰
+  color: "#7c3aed"
+  bg: "#ede9fe"
 "CS":
   slug: cs
   display: CS
