@@ -6,9 +6,11 @@ theme: minima
 lang: ko
 timezone: Asia/Seoul
 future: true
-webmaster_verifications:
-  google: K14QGSn46zv2zEb2jrXRvccVwz2u7-zdwnz5GTh45xY
 defaults:
+  - scope:
+      path: google8704830f08240cc4.html
+    values:
+      sitemap: false
   - scope:
       path: naverb6c51ee3c72f104d3b62d15c5aa9654b.html
     values:
