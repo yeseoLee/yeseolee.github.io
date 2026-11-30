@@ -23,18 +23,12 @@
   desc: 인공지능 논문 리뷰
   color: "#7c3aed"
   bg: "#ede9fe"
-"리뷰":
-  slug: review
-  display: 리뷰
-  desc: 기술·모델·책 리뷰
-  color: "#e11d48"
-  bg: "#ffe4e6"
 "생각":
   slug: thoughts
   display: 생각
-  desc: 개발과 일에 대한 생각
-  color: "#475569"
-  bg: "#f1f5f9"
+  desc: 개발과 일에 대한 생각, 기술·모델 리뷰
+  color: "#e11d48"
+  bg: "#ffe4e6"
 "회고":
   slug: retrospective
   display: 회고
