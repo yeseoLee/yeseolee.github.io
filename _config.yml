@@ -1,8 +1,8 @@
 title: 개발자 이예서
 description: 인공지능과 소프트웨어 개발 이야기
+tagline: 인공지능과 소프트웨어 개발 이야기
 url: "https://yeseolee.github.io"
 baseurl: ""
-theme: minima
 lang: ko
 timezone: Asia/Seoul
 future: true
@@ -16,12 +16,15 @@ defaults:
       path: naverb6c51ee3c72f104d3b62d15c5aa9654b.html
     values:
       sitemap: false
-header_pages:
-  - categories.html
+nav:
+  - { name: 글, url: "/posts/" }
+  - { name: 카테고리, url: "/categories/" }
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+sass:
+  style: compressed
 exclude:
   - migration-report.json
   - README.md

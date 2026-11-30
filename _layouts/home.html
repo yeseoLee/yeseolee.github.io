@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<section class="home-hero">
+  <img class="home-hero__avatar" src="{{ '/assets/img/avatar.svg' | relative_url }}" alt="" width="120" height="120">
+  <h1 class="home-hero__title">{{ site.title }}</h1>
+  <p class="home-hero__tagline">{{ site.tagline }}</p>
+</section>
+
+{{ content }}
+
+<nav class="home-series-strip" aria-label="카테고리">
+  {%- for s in site.data.series -%}
+    {%- assign key = s[0] -%}
+    {%- assign meta = s[1] -%}
+    {%- assign category_posts = site.categories[key] | default: empty -%}
+    {%- assign count = category_posts | size -%}
+    {%- assign latest = category_posts.first -%}
+    <a class="home-series-strip__chip" href="{{ '/categories/' | append: meta.slug | append: '/' | relative_url }}" style="color: {{ meta.color }}; background: {{ meta.bg }};">{{ meta.display }} <span class="home-series-strip__count">{{ count }}</span>{%- if latest -%}{% include new_badge.html post=latest style="dot" %}{%- endif -%}</a>
+  {%- endfor -%}
+</nav>
+
+
+
+<section class="post-list">
+  <h2 class="section-title">최근 글</h2>
+  {%- assign recent_posts = site.posts | slice: 0, 6 -%}
+  {% include post_list.html posts=recent_posts batch=6 %}
+  <a class="home-more-link" href="{{ '/posts/' | relative_url }}">전체 글 보기 →</a>
+</section>

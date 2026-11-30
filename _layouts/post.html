@@ -1,11 +1,28 @@
 ---
 layout: default
 ---
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+<article class="post">
   <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    <p class="post-meta"><time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%Y.%m.%d %H:%M:%S %z" }}</time>{% if page.categories.size > 0 %} · {{ page.categories | join: ' / ' | escape }}{% endif %}</p>
+    {% include post_meta.html post=page linked=true %}
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    {% if page.youtube_id %}
+      <div class="post-youtube">
+        <iframe src="https://www.youtube.com/embed/{{ page.youtube_id }}"
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                loading="lazy"></iframe>
+      </div>
+    {% endif %}
   </header>
-  <div class="post-content e-content" itemprop="articleBody">{{ content }}</div>
-  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
 </article>
+
+{% include post_nav.html %}
+
+{% include related_posts.html %}

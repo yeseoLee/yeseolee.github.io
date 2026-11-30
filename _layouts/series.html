@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{%- assign s = site.data.series[page.series_key] -%}
+<section class="series-hero">
+  <h1 class="series-hero__title">{{ s.display }}</h1>
+  <p class="series-hero__desc muted">{{ s.desc }}</p>
+</section>
+
+<section class="post-list">
+  {% assign series_posts = site.categories[page.series_key] | default: empty %}
+  {%- comment -%} 카테고리는 최대 15개라 전부 펼쳐도 부담 없음 (posts.html과 동일 이유) {%- endcomment -%}
+  {% include post_list.html posts=series_posts batch=9999 %}
+</section>

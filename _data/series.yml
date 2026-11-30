@@ -1,0 +1,73 @@
+# 블로그 카테고리 메타.
+# 키는 포스트 front matter `categories:`의 첫 번째 값과 일치해야 합니다.
+# 표시 순서는 이 파일 순서를 따르며, 새 카테고리를 만들면 여기와 categories/<slug>.html을 함께 추가하세요.
+#   slug     — 카테고리 페이지 주소 (/categories/<slug>/)
+#   display  — 배지와 카테고리 페이지 제목
+#   desc     — 카테고리 페이지 설명
+#   color/bg — 배지 글자색/배경색
+"네이버 부스트캠프 AI Tech 7기":
+  slug: boostcamp
+  display: 부스트캠프 AI Tech
+  desc: 네이버 부스트캠프 AI Tech 7기 학습과 프로젝트 기록
+  color: "#059669"
+  bg: "#d1fae5"
+"Text Analytics":
+  slug: text-analytics
+  display: Text Analytics
+  desc: 텍스트 분석과 자연어 처리 공부
+  color: "#2563eb"
+  bg: "#dbeafe"
+"논문읽기":
+  slug: papers
+  display: 논문읽기
+  desc: 인공지능 논문 리뷰
+  color: "#7c3aed"
+  bg: "#ede9fe"
+"리뷰":
+  slug: review
+  display: 리뷰
+  desc: 기술·모델·책 리뷰
+  color: "#e11d48"
+  bg: "#ffe4e6"
+"생각":
+  slug: thoughts
+  display: 생각
+  desc: 개발과 일에 대한 생각
+  color: "#475569"
+  bg: "#f1f5f9"
+"회고":
+  slug: retrospective
+  display: 회고
+  desc: 한 해와 프로젝트를 돌아보는 글
+  color: "#ea580c"
+  bg: "#ffedd5"
+"개발":
+  slug: dev
+  display: 개발
+  desc: 소프트웨어 개발 기록
+  color: "#0e7490"
+  bg: "#cffafe"
+"CS":
+  slug: cs
+  display: CS
+  desc: 컴퓨터 과학 기초
+  color: "#4338ca"
+  bg: "#e0e7ff"
+"알고리즘":
+  slug: algorithm
+  display: 알고리즘
+  desc: 알고리즘 문제 풀이와 개념
+  color: "#a16207"
+  bg: "#fef3c7"
+"자료구조":
+  slug: data-structure
+  display: 자료구조
+  desc: 자료구조 개념 정리
+  color: "#be185d"
+  bg: "#fce7f3"
+"ETC":
+  slug: etc
+  display: ETC
+  desc: 그 밖의 기록
+  color: "#57534e"
+  bg: "#f5f5f4"
