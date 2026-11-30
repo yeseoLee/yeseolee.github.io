@@ -28,3 +28,16 @@ sass:
 exclude:
   - migration-report.json
   - README.md
+# Giscus 댓글 — GitHub Discussions 기반 (https://giscus.app)
+giscus:
+  repo: "yeseoLee/yeseolee.github.io"
+  repo_id: "R_kgDOV4leJA"
+  category: "Announcements"
+  category_id: "DIC_kwDOV4leJM4DMSGg"
+  mapping: "pathname"
+  strict: "0"
+  reactions_enabled: "1"
+  emit_metadata: "0"
+  input_position: "bottom"
+  theme: "preferred_color_scheme"
+  lang: "ko"
