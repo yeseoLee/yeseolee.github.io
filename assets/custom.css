@@ -95,3 +95,12 @@
 .hljs-built_in, .hljs-type, .hljs-class .hljs-title { color: var(--syntax-type); }
 .hljs-variable, .hljs-template-variable, .hljs-params { color: var(--syntax-variable); }
 .hljs-meta { color: var(--syntax-comment); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
