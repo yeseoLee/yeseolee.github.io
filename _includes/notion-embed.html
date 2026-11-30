@@ -1,0 +1,18 @@
+{%- comment -%}
+  Notion 페이지 소개 카드 + (선택) 임베드.
+  app.notion.com / notion.so 주소는 iframe을 막으므로(X-Frame-Options: SAMEORIGIN),
+  노션 "게시 → 임베드"에서 발급한 *.notion.site/ebd/... 주소를 embed_url로 넘겨야 본문이 표시된다.
+{%- endcomment -%}
+<figure class="notion-embed">
+  {%- if include.embed_url and include.embed_url != "" %}
+  <iframe class="notion-embed__frame" src="{{ include.embed_url }}" title="{{ include.title | escape }}" loading="lazy"></iframe>
+  {%- endif %}
+  <a class="notion-embed__card" href="{{ include.url }}" target="_blank" rel="noopener">
+    <span class="notion-embed__icon" aria-hidden="true">N</span>
+    <span class="notion-embed__body">
+      <span class="notion-embed__title">{{ include.title | escape }}</span>
+      {%- if include.desc %}<span class="notion-embed__desc">{{ include.desc | escape }}</span>{% endif %}
+      <span class="notion-embed__host">Notion에서 전체 문서 보기 ↗</span>
+    </span>
+  </a>
+</figure>

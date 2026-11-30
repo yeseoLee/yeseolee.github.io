@@ -2,7 +2,8 @@
 .post-content img { max-width: 100%; height: auto; }
 .post-content figure { max-width: 100%; margin-left: 0; margin-right: 0; }
 .post-content iframe { max-width: 100%; }
-.post-content table { display: block; max-width: 100%; overflow-x: auto; }
+.post-content table { display: table; width: 100%; max-width: 100%; }
+.post-content th, .post-content td { word-break: keep-all; overflow-wrap: anywhere; }
 .post-content .math, .post-content mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 :root {
@@ -104,3 +105,59 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Notion page embed */
+.post-content .notion-embed { margin: 1.6em 0; }
+.notion-embed__frame {
+  display: block;
+  width: 100%;
+  height: 640px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.post-content .notion-embed__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.post-content .notion-embed__card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.notion-embed__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+.notion-embed__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.notion-embed__title { font-size: 17px; font-weight: 800; }
+.notion-embed__desc { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.notion-embed__host { margin-top: 4px; color: var(--accent); font-size: 13px; font-weight: 700; }
+@media (max-width: 600px) { .notion-embed__frame { height: 480px; } }
+
+/* Wide tables and code blocks scroll inside the post column */
+.post-content .table-scroll { max-width: 100%; margin: 1.4em 0; overflow-x: auto; }
+.post-content .table-scroll > table { margin: 0; }
+.post-content pre { max-width: 100%; overflow-x: auto; }
+.post-content a { overflow-wrap: anywhere; }
+
+/* Side-by-side figures in posts */
+.post-content .figure-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1.5em 0; }
+.post-content .figure-row figure { margin: 0; }
+.post-content figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 10px; }
+@media (max-width: 600px) { .post-content .figure-row { grid-template-columns: minmax(0, 1fr); } }
+.post-content figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; text-align: center; }

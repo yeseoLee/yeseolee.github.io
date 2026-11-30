@@ -8,7 +8,7 @@
 "생각":
   slug: thoughts
   display: 생각
-  desc: 개발과 일에 대한 생각, 기술·모델 리뷰
+  desc: 일에 대한 생각, 기술 리뷰
   color: "#e11d48"
   bg: "#ffe4e6"
 "회고":
@@ -32,7 +32,7 @@
 "Text Analytics":
   slug: text-analytics
   display: Text Analytics
-  desc: 텍스트 분석과 자연어 처리 공부
+  desc: 강필성 교수님의 비정형데이터분석 강의노트
   color: "#2563eb"
   bg: "#dbeafe"
 "논문읽기":
