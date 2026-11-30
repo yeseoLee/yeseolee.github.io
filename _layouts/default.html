@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'ko' }}">
+  {% include head.html %}
+  <body>
+    <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+    <header class="blog-header">
+      <div class="blog-frame header-inner">
+        <a class="blog-name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+        <nav class="blog-nav" aria-label="주 메뉴">
+          <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>글</a>
+          <a href="{{ '/categories/' | relative_url }}"{% if page.url == '/categories/' %} aria-current="page"{% endif %}>카테고리</a>
+          <button type="button" data-theme-toggle hidden>어두운 화면</button>
+        </nav>
+      </div>
+    </header>
+    <div class="blog-frame blog-layout">
+      {% include category-nav.html %}
+      <main id="main-content" tabindex="-1">
+        {{ content }}
+      </main>
+    </div>
+    <footer class="blog-frame blog-footer">
+      <span>{{ site.title | escape }}</span>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </footer>
+  </body>
+</html>
