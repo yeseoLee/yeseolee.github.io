@@ -6,6 +6,7 @@ theme: minima
 lang: ko
 timezone: Asia/Seoul
 future: true
+google_tag_manager: GTM-ML5MM24Z
 defaults:
   - scope:
       path: google8704830f08240cc4.html
