@@ -50,21 +50,9 @@
 "CS":
   slug: cs
   display: CS
-  desc: 컴퓨터 과학 기초
+  desc: 컴퓨터 과학 기초, 자료구조와 알고리즘
   color: "#4338ca"
   bg: "#e0e7ff"
-"알고리즘":
-  slug: algorithm
-  display: 알고리즘
-  desc: 알고리즘 문제 풀이와 개념
-  color: "#a16207"
-  bg: "#fef3c7"
-"자료구조":
-  slug: data-structure
-  display: 자료구조
-  desc: 자료구조 개념 정리
-  color: "#be185d"
-  bg: "#fce7f3"
 "ETC":
   slug: etc
   display: ETC
