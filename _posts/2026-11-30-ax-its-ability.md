@@ -6,7 +6,7 @@ categories:
 - 생각
 permalink: /posts/ax-its-ability/
 description: 취업 준비의 반복 작업을 CLI AI 에이전트와 MCP로 자동화한 노션 문서 「AX, It's ability」를 소개하고, 어떻게 읽고 활용하면 좋을지 정리했다.
-notion_url: https://app.notion.com/p/Pub-AX-It-s-ability-3fee050f481d804e9358caa83afb5865
+notion_url: https://weak-flute-1bf.notion.site/Pub-AX-It-s-ability-3fee050f481d804e9358caa83afb5865
 notion_embed_url: ""
 ---
 
@@ -47,10 +47,10 @@ notion_embed_url: ""
 ### CLI가 처음이라면
 
 1. **1. Introduction**에서 왜 CLI 에이전트인지 먼저 읽는다.
-2. **2-1. CLI**에서 [WSL 설치](https://app.notion.com/p/406e050f481d8036ad09ca0214254e9b)와 [개발 환경 및 CLI Agent 설치](https://app.notion.com/p/41be050f481d812a8fd9feb0463119bf)를 따라 한다.
+2. **2-1. CLI**에서 [WSL 설치](https://weak-flute-1bf.notion.site/406e050f481d8036ad09ca0214254e9b)와 [개발 환경 및 CLI Agent 설치](https://weak-flute-1bf.notion.site/41be050f481d812a8fd9feb0463119bf)를 따라 한다.
 3. 도구 하나를 골라 01~04를 순서대로 읽는다.
-   - Codex: [Basic Commands](https://app.notion.com/p/3fee050f481d80f2802ae4a224b33b34) → [Session](https://app.notion.com/p/3fee050f481d80989e51df7d21accc5f) → [Config & Permission](https://app.notion.com/p/41be050f481d8180936be864bfac4537) → [Skills, MCP](https://app.notion.com/p/3fee050f481d807f8ee3d5c824f57119)
-   - Claude Code: [Basic Commands](https://app.notion.com/p/41be050f481d813eb63bd94939ebe1c9) → [Session](https://app.notion.com/p/41be050f481d8167a792ffd53bd3a6c3) → [Config & Permission](https://app.notion.com/p/41be050f481d8171b2bff42a4b291a92) → [Skills, MCP](https://app.notion.com/p/41be050f481d81d598c3da4b2c0bc0b7)
+   - Codex: [Basic Commands](https://weak-flute-1bf.notion.site/3fee050f481d80f2802ae4a224b33b34) → [Session](https://weak-flute-1bf.notion.site/3fee050f481d80989e51df7d21accc5f) → [Config & Permission](https://weak-flute-1bf.notion.site/41be050f481d8180936be864bfac4537) → [Skills, MCP](https://weak-flute-1bf.notion.site/3fee050f481d807f8ee3d5c824f57119)
+   - Claude Code: [Basic Commands](https://weak-flute-1bf.notion.site/41be050f481d813eb63bd94939ebe1c9) → [Session](https://weak-flute-1bf.notion.site/41be050f481d8167a792ffd53bd3a6c3) → [Config & Permission](https://weak-flute-1bf.notion.site/41be050f481d8171b2bff42a4b291a92) → [Skills, MCP](https://weak-flute-1bf.notion.site/41be050f481d81d598c3da4b2c0bc0b7)
 4. 3장의 사례 하나를 골라 직접 실행해 본다.
 
 ### CLI는 익숙하다면
@@ -63,13 +63,13 @@ notion_embed_url: ""
 
 | 지금 필요한 것 | 읽을 사례 |
 |---|---|
-| 지원할 회사와 직무를 조사해야 한다 | [01. 공고·기업·직무 리서치 자동화](https://app.notion.com/p/41ce050f481d8084a5eff32cb119492a) |
-| 지원 현황과 일정이 메일에 흩어져 있다 | [02. Gmail + Notion DB로 지원 현황 트래킹](https://app.notion.com/p/41ce050f481d80afbc04ffdc4cd092d7) |
-| 같은 정보를 지원서에 계속 입력하고 있다 | [03. Chrome-MCP로 입사지원서 작성 자동화](https://app.notion.com/p/414e050f481d802fb691c60788f1e7c7) |
-| 자기소개서 초안을 잡아야 한다 | [04. 싱글 프롬프트와 멀티턴 대화로 자소서 작성하기](https://app.notion.com/p/420e050f481d8064bc47ee16da677777) |
-| 작성한 서류를 스스로 점검하고 싶다 | [05. resume-review-skill로 서류 평가하기](https://app.notion.com/p/425e050f481d8064bdabdb247a015c73) |
-| 자소서 기반 면접을 준비한다 | [06. Notion-MCP로 자소서 면접 준비](https://app.notion.com/p/41be050f481d80f384a3dee601b185dc) |
-| 전공 면접을 준비한다 | [07. Notion-MCP로 전공 면접 준비](https://app.notion.com/p/41ce050f481d80a69790eddb1f636e15) |
+| 지원할 회사와 직무를 조사해야 한다 | [01. 공고·기업·직무 리서치 자동화](https://weak-flute-1bf.notion.site/41ce050f481d8084a5eff32cb119492a) |
+| 지원 현황과 일정이 메일에 흩어져 있다 | [02. Gmail + Notion DB로 지원 현황 트래킹](https://weak-flute-1bf.notion.site/41ce050f481d80afbc04ffdc4cd092d7) |
+| 같은 정보를 지원서에 계속 입력하고 있다 | [03. Chrome-MCP로 입사지원서 작성 자동화](https://weak-flute-1bf.notion.site/414e050f481d802fb691c60788f1e7c7) |
+| 자기소개서 초안을 잡아야 한다 | [04. 싱글 프롬프트와 멀티턴 대화로 자소서 작성하기](https://weak-flute-1bf.notion.site/420e050f481d8064bc47ee16da677777) |
+| 작성한 서류를 스스로 점검하고 싶다 | [05. resume-review-skill로 서류 평가하기](https://weak-flute-1bf.notion.site/425e050f481d8064bdabdb247a015c73) |
+| 자소서 기반 면접을 준비한다 | [06. Notion-MCP로 자소서 면접 준비](https://weak-flute-1bf.notion.site/41be050f481d80f384a3dee601b185dc) |
+| 전공 면접을 준비한다 | [07. Notion-MCP로 전공 면접 준비](https://weak-flute-1bf.notion.site/41ce050f481d80a69790eddb1f636e15) |
 
 이 중 대표 사례 두 가지를 소개한다.
 
@@ -106,9 +106,9 @@ Notion에 정리해 둔 인적사항, 학력, 경력, 자격증을 에이전트�
 
 **5. Appendix**에 바로 쓸 수 있는 자료를 모아 두었다.
 
-- **전공 면접:** [Computer Architecture](https://app.notion.com/p/41ce050f481d809aaa8efd5440b4fd4e), [Operating System](https://app.notion.com/p/41ce050f481d80279e4ff71f4ef6f2c7)
-- **코딩 테스트:** [SQL 치트시트](https://app.notion.com/p/41ce050f481d80fd84e9f87f290fec81), [알고리즘 문제 유형 파악 및 꿀팁](https://app.notion.com/p/41ce050f481d805bbf49de38dfbfb4c3), [금융권](https://app.notion.com/p/41ce050f481d805e8407dfffbf638732)·[SI 대기업 1](https://app.notion.com/p/41ce050f481d80f1bd3fdfbcb6e34f6c)·[SI 대기업 2](https://app.notion.com/p/41ce050f481d80418291fcc7a4cd2f9c) 예상 문제
-- **AI 역량검사:** [AI 면접 예상 문항](https://app.notion.com/p/425e050f481d80ae82f9dccfd176c9f6)
+- **전공 면접:** [Computer Architecture](https://weak-flute-1bf.notion.site/41ce050f481d809aaa8efd5440b4fd4e), [Operating System](https://weak-flute-1bf.notion.site/41ce050f481d80279e4ff71f4ef6f2c7)
+- **코딩 테스트:** [SQL 치트시트](https://weak-flute-1bf.notion.site/41ce050f481d80fd84e9f87f290fec81), [알고리즘 문제 유형 파악 및 꿀팁](https://weak-flute-1bf.notion.site/41ce050f481d805bbf49de38dfbfb4c3), [금융권](https://weak-flute-1bf.notion.site/41ce050f481d805e8407dfffbf638732)·[SI 대기업 1](https://weak-flute-1bf.notion.site/41ce050f481d80f1bd3fdfbcb6e34f6c)·[SI 대기업 2](https://weak-flute-1bf.notion.site/41ce050f481d80418291fcc7a4cd2f9c) 예상 문제
+- **AI 역량검사:** [AI 면접 예상 문항](https://weak-flute-1bf.notion.site/425e050f481d80ae82f9dccfd176c9f6)
 
 ## 어떻게 사용하면 좋을까
 
