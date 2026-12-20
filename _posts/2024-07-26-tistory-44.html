@@ -7,7 +7,14 @@ categories:
 - Text Analytics
 source_url: https://ohge.tistory.com/44
 source_blog: tistory
-permalink: /posts/44/
+permalink: /posts/text-analytics-05-4-doc2vec/
+description: "Text Analytics 강의노트. 문서 임베딩 Doc2Vec의 PV-DM, PV-DBOW 모델과 이를 응용한 임베딩 사례를 정리했다."
+image: /assets/images/0951a11d8ee11d6315066a32.png
+redirect_from:
+  - /posts/44/
+  - /tistory/44/
+  - /posts/42/
+  - /tistory/42/
 ---
 {% raw %}
 <blockquote data-ke-style="style1">
@@ -21,7 +28,7 @@ permalink: /posts/44/
 <li>입력하는 단어의 개수는 window size에 해당하는 hyperparameter</li>
 <li>다음 sequence에 해당하는 단어가 무엇일지 예측하는 모델</li>
 <li>Paragraph vectors는 해당하는 paragraph에 대응하는 단어를 가지고 modeling할 때는 항상 같은 값을 가진다.</li>
-<li>Word vectors는 모든 paragraph에 공유된다. (A 문서의 cat과 B 문서의 cat이 같다.)<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/cZUD0z/btsJd8BBwhd/AAAAAAAAAAAAAAAAAAAAAH1UdpMnQGKHdvfeYipMYkk4QTEfVibLdPcs4dh56XBd/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=YeMPSoNl%2BebHWKx%2FvtZNbmNIgEc%3D" data-url="https://blog.kakaocdn.net/dna/cZUD0z/btsJd8BBwhd/AAAAAAAAAAAAAAAAAAAAAH1UdpMnQGKHdvfeYipMYkk4QTEfVibLdPcs4dh56XBd/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=YeMPSoNl%2BebHWKx%2FvtZNbmNIgEc%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/0951a11d8ee11d6315066a32.png"/></span></figure>
+<li>Word vectors는 모든 paragraph에 공유된다. (A 문서의 cat과 B 문서의 cat이 같다.)<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/cZUD0z/btsJd8BBwhd/AAAAAAAAAAAAAAAAAAAAAH1UdpMnQGKHdvfeYipMYkk4QTEfVibLdPcs4dh56XBd/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=YeMPSoNl%2BebHWKx%2FvtZNbmNIgEc%3D" data-url="https://blog.kakaocdn.net/dna/cZUD0z/btsJd8BBwhd/AAAAAAAAAAAAAAAAAAAAAH1UdpMnQGKHdvfeYipMYkk4QTEfVibLdPcs4dh56XBd/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=YeMPSoNl%2BebHWKx%2FvtZNbmNIgEc%3D"><img alt="Paragraph id와 주변 단어로 다음 단어를 예측하는 Doc2Vec PV-DM 모델 구조" data-origin-height="0" data-origin-width="0" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/0951a11d8ee11d6315066a32.png"/></span></figure>
 <br/>e.g.) The cat sat on the table</li>
 </ul>
 <ol data-ke-list-type="decimal" style="list-style-type: decimal;">
@@ -33,7 +40,7 @@ permalink: /posts/44/
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>PV-DM과 달리 input에 word vectors를 필요로 하지 않는다</li>
 <li>force the model to predict words randomly sampled from the paragraph in the output (예측을 하는데 순서를 바꿔도 상관없음)</li>
-<li>PV-DM과 PV-DBOW를 combination(concatenation, averaging 등)하여 사용하는 것을 추천<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/bT2ip0/btsJekhuJK2/AAAAAAAAAAAAAAAAAAAAAPB-AKeXPjz4NN1jmo0F32Vw6wrwRPKZ3uc6TkX0gxlU/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=VRSetPfnc8S1JD%2Firn6qI3p0JEQ%3D" data-url="https://blog.kakaocdn.net/dna/bT2ip0/btsJekhuJK2/AAAAAAAAAAAAAAAAAAAAAPB-AKeXPjz4NN1jmo0F32Vw6wrwRPKZ3uc6TkX0gxlU/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=VRSetPfnc8S1JD%2Firn6qI3p0JEQ%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/6377b021aae63a5e210ce678.png"/></span></figure>
+<li>PV-DM과 PV-DBOW를 combination(concatenation, averaging 등)하여 사용하는 것을 추천<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/bT2ip0/btsJekhuJK2/AAAAAAAAAAAAAAAAAAAAAPB-AKeXPjz4NN1jmo0F32Vw6wrwRPKZ3uc6TkX0gxlU/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=VRSetPfnc8S1JD%2Firn6qI3p0JEQ%3D" data-url="https://blog.kakaocdn.net/dna/bT2ip0/btsJekhuJK2/AAAAAAAAAAAAAAAAAAAAAPB-AKeXPjz4NN1jmo0F32Vw6wrwRPKZ3uc6TkX0gxlU/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=VRSetPfnc8S1JD%2Firn6qI3p0JEQ%3D"><img decoding="async" alt="Paragraph id만으로 문서 내 단어들을 예측하는 Doc2Vec PV-DBOW 모델 구조" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/6377b021aae63a5e210ce678.png"/></span></figure>
 </li>
 </ul>
 <hr data-ke-style="style1"/>
@@ -41,7 +48,7 @@ permalink: /posts/44/
 <h2 data-ke-size="size26">Supervised Paragraph Vector (SPV) for Class Embedding</h2>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>녹색은 word vector, 보라색이 paragraph vector (review data), 빨간색은 평점에 대한 vector</li>
-<li>평점 벡터와 가까울 수록 해당 평점을 가질 확률이 높음<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/csibiD/btsJeccA8pV/AAAAAAAAAAAAAAAAAAAAAGF0MYRXcLGBXAbgF9stiZkXwR5ttnpd8MgkucriE6fb/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=6CpKZX4WBQ1Uish9VZL0PhWvCd0%3D" data-url="https://blog.kakaocdn.net/dna/csibiD/btsJeccA8pV/AAAAAAAAAAAAAAAAAAAAAGF0MYRXcLGBXAbgF9stiZkXwR5ttnpd8MgkucriE6fb/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=6CpKZX4WBQ1Uish9VZL0PhWvCd0%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/464696bedcf46ec78b4f4157.png"/></span></figure>
+<li>평점 벡터와 가까울 수록 해당 평점을 가질 확률이 높음<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/csibiD/btsJeccA8pV/AAAAAAAAAAAAAAAAAAAAAGF0MYRXcLGBXAbgF9stiZkXwR5ttnpd8MgkucriE6fb/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=6CpKZX4WBQ1Uish9VZL0PhWvCd0%3D" data-url="https://blog.kakaocdn.net/dna/csibiD/btsJeccA8pV/AAAAAAAAAAAAAAAAAAAAAGF0MYRXcLGBXAbgF9stiZkXwR5ttnpd8MgkucriE6fb/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=6CpKZX4WBQ1Uish9VZL0PhWvCd0%3D"><img decoding="async" alt="리뷰 문서, 단어, 평점 클래스 벡터를 2차원 공간에 함께 임베딩한 산점도" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/464696bedcf46ec78b4f4157.webp"/></span></figure>
 </li>
 </ul>
 <h2 data-ke-size="size26">Day Embedding in News corpus</h2>

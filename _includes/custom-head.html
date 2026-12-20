@@ -1,7 +1,17 @@
 <script>
 window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}};
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<!-- MathJax: 글 본문에 수식 구분자가 있을 때만 불러옴 -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var body = document.querySelector('.post-content');
+  if (!body || !/\$\$|\\\(|\\\[|\$[^$\n]+\$/.test(body.textContent)) return;
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js';
+  s.async = true;
+  document.head.appendChild(s);
+});
+</script>
 <link rel="stylesheet" href="{{ '/assets/custom.css' | relative_url }}">
 <script defer src="{{ '/assets/highlight.min.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/code-highlight.js' | relative_url }}"></script>

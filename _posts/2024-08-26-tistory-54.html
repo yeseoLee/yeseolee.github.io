@@ -6,7 +6,12 @@ categories:
 - Text Analytics
 source_url: https://ohge.tistory.com/54
 source_blog: tistory
-permalink: /posts/54/
+permalink: /posts/text-analytics-06-1-variable-selection/
+description: "Text Analytics 강의노트. 텍스트 데이터 차원 축소의 필요성과 Filter·Wrapper 방식의 변수 선택, 선택 지표를 정리했다."
+image: /assets/images/bd495b97220f4958dcd2b8a5.png
+redirect_from:
+  - /posts/54/
+  - /tistory/54/
 ---
 {% raw %}
 <blockquote data-ke-style="style1"><span style="font-family: 'Noto Serif KR';"><span style="color: #666666; text-align: center;">위 강의노트는 고려대학교 산업경영공학부 대학원 강필성 교수님의</span><br/><a href="https://www.youtube.com/playlist?list=PLetSlH8YjIfVzHuSXtG4jAC2zbEAErXWm" style="color: #0070d1; text-align: center;">비정형데이터분석 (Text Analytics)</a><span style="color: #666666; text-align: center;"><span> </span>을 듣고 정리한 강의노트입니다.</span></span></blockquote>
@@ -34,7 +39,7 @@ permalink: /posts/54/
 </ul>
 <p data-ke-size="size16" style="color: #333333; text-align: start;">(Clustering Modularity: 네트워크나 그래프의 군집화 품질을 측정하는 지표 중 하나로, 군집화된 네트워크 내에서의 노드 연결의 밀도를 나타냄)</p>
 <h2 data-ke-size="size26" style="color: #000000; text-align: start;">taxonomy of dimensionality reduction techniques</h2>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="1120" data-origin-width="2344"><span data-phocus="https://blog.kakaocdn.net/dna/b5U3er/btsJfHWHWdt/AAAAAAAAAAAAAAAAAAAAAEv_xK4ulwp8GZKr-mnYH6GBnWwgD1-J6VeTjSu3tM0Z/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=fUnSbfGP4HX%2FL2L4SE4hxso%2BNX8%3D" data-url="https://blog.kakaocdn.net/dna/b5U3er/btsJfHWHWdt/AAAAAAAAAAAAAAAAAAAAAEv_xK4ulwp8GZKr-mnYH6GBnWwgD1-J6VeTjSu3tM0Z/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=fUnSbfGP4HX%2FL2L4SE4hxso%2BNX8%3D"><img data-origin-height="1120" data-origin-width="2344" height="1120" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/bd495b97220f4958dcd2b8a5.png" width="2344"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="1120" data-origin-width="2344"><span data-phocus="https://blog.kakaocdn.net/dna/b5U3er/btsJfHWHWdt/AAAAAAAAAAAAAAAAAAAAAEv_xK4ulwp8GZKr-mnYH6GBnWwgD1-J6VeTjSu3tM0Z/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=fUnSbfGP4HX%2FL2L4SE4hxso%2BNX8%3D" data-url="https://blog.kakaocdn.net/dna/b5U3er/btsJfHWHWdt/AAAAAAAAAAAAAAAAAAAAAEv_xK4ulwp8GZKr-mnYH6GBnWwgD1-J6VeTjSu3tM0Z/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=fUnSbfGP4HX%2FL2L4SE4hxso%2BNX8%3D"><img alt="차원 축소 기법을 Feature Selection과 Feature Extraction으로 분류한 다이어그램" data-origin-height="1120" data-origin-width="2344" height="1120" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/bd495b97220f4958dcd2b8a5.webp" width="2344"/></span></figure>
 </p>
 <ul data-ke-list-type="disc" style="list-style-type: disc; color: #333333; text-align: start;">
 <li>Feature Selection: $X-&gt; X^\prime$
@@ -74,7 +79,7 @@ permalink: /posts/54/
 <ul data-ke-list-type="disc" style="list-style-type: disc; color: #333333; text-align: start;">
 <li>Binary classification/categorization problem(긍정/부정)</li>
 <li>6 positive documents &amp; 4 negative documents</li>
-<li>Binary Term-Document matrix<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="718" data-origin-width="1352"><span data-phocus="https://blog.kakaocdn.net/dna/xOQGX/btsJfa573Px/AAAAAAAAAAAAAAAAAAAAAH_j1fJ5tp6Fgyf6VbwfkdySCkfQkgaI9woDQxzUWv_w/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=wGiM2vIeb%2FTX4zHLaEMpGoVBkfI%3D" data-url="https://blog.kakaocdn.net/dna/xOQGX/btsJfa573Px/AAAAAAAAAAAAAAAAAAAAAH_j1fJ5tp6Fgyf6VbwfkdySCkfQkgaI9woDQxzUWv_w/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=wGiM2vIeb%2FTX4zHLaEMpGoVBkfI%3D"><img data-origin-height="718" data-origin-width="1352" height="718" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/155f2e878f118fcb00dc8f8a.png" width="1352"/></span></figure>
+<li>Binary Term-Document matrix<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="718" data-origin-width="1352"><span data-phocus="https://blog.kakaocdn.net/dna/xOQGX/btsJfa573Px/AAAAAAAAAAAAAAAAAAAAAH_j1fJ5tp6Fgyf6VbwfkdySCkfQkgaI9woDQxzUWv_w/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=wGiM2vIeb%2FTX4zHLaEMpGoVBkfI%3D" data-url="https://blog.kakaocdn.net/dna/xOQGX/btsJfa573Px/AAAAAAAAAAAAAAAAAAAAAH_j1fJ5tp6Fgyf6VbwfkdySCkfQkgaI9woDQxzUWv_w/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=wGiM2vIeb%2FTX4zHLaEMpGoVBkfI%3D"><img decoding="async" alt="10개 문서의 단어 출현 여부와 긍정, 부정 클래스를 나타낸 Term-Document 행렬" data-origin-height="718" data-origin-width="1352" height="718" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/155f2e878f118fcb00dc8f8a.png" width="1352"/></span></figure>
 <br/>가장 중요한 term(Pos/Neg를 구분하는데 가장 유용한 term)이 무엇인가?<br/>아마 T1과 T2일 가능성이 높을 것.</li>
 </ul>
 <h2 data-ke-size="size26" style="color: #000000; text-align: start;">Feature Selection Metric 1-4</h2>

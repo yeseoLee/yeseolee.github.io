@@ -6,7 +6,12 @@ categories:
 - 네이버 부스트캠프 AI Tech 7기
 source_url: https://ohge.tistory.com/53
 source_blog: tistory
-permalink: /posts/53/
+permalink: /posts/structured-data-preprocessing/
+description: "범주형과 수치형 정형 데이터의 대푯값과 전처리, 정규화·표준화, 비대칭도와 Box-Cox 변환을 정리했다."
+image: /assets/images/2e1d8817f4a05409853fb0fb.png
+redirect_from:
+  - /posts/53/
+  - /tistory/53/
 ---
 {% raw %}
 <h1>정형 데이터</h1>
@@ -126,7 +131,7 @@ permalink: /posts/53/
 </li>
 </ul>
 <h3 data-ke-size="size23">비대칭도 (Skewness)</h3>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="231" data-origin-width="600"><span data-phocus="https://blog.kakaocdn.net/dna/q6ijr/btsJekfRpKF/AAAAAAAAAAAAAAAAAAAAAFIBXpGOSBtGUiac2OEtu-xHShsQSrLWyhaqmSl7YzVN/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=u6KKVYSXQPQTOrLOjAEhOYhBlMQ%3D" data-url="https://blog.kakaocdn.net/dna/q6ijr/btsJekfRpKF/AAAAAAAAAAAAAAAAAAAAAFIBXpGOSBtGUiac2OEtu-xHShsQSrLWyhaqmSl7YzVN/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=u6KKVYSXQPQTOrLOjAEhOYhBlMQ%3D"><img data-origin-height="231" data-origin-width="600" height="231" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/2e1d8817f4a05409853fb0fb.png" width="600"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="231" data-origin-width="600"><span data-phocus="https://blog.kakaocdn.net/dna/q6ijr/btsJekfRpKF/AAAAAAAAAAAAAAAAAAAAAFIBXpGOSBtGUiac2OEtu-xHShsQSrLWyhaqmSl7YzVN/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=u6KKVYSXQPQTOrLOjAEhOYhBlMQ%3D" data-url="https://blog.kakaocdn.net/dna/q6ijr/btsJekfRpKF/AAAAAAAAAAAAAAAAAAAAAFIBXpGOSBtGUiac2OEtu-xHShsQSrLWyhaqmSl7YzVN/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=u6KKVYSXQPQTOrLOjAEhOYhBlMQ%3D"><img alt="양의 왜도, 대칭 분포, 음의 왜도에서 평균, 중앙값, 최빈값 위치를 비교한 그래프" data-origin-height="231" data-origin-width="600" height="231" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/2e1d8817f4a05409853fb0fb.png" width="600"/></span></figure>
 </p>
 <p data-ke-size="size16">이미지 출처: <a href="https://en.wikipedia.org/wiki/Skewness">https://en.wikipedia.org/wiki/Skewness</a></p>
 <ol data-ke-list-type="decimal" style="list-style-type: decimal;">

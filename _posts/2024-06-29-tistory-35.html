@@ -6,7 +6,12 @@ categories:
 - Text Analytics
 source_url: https://ohge.tistory.com/35
 source_blog: tistory
-permalink: /posts/35/
+permalink: /posts/text-analytics-02-3-text-preprocessing-part-3/
+description: "Text Analytics 강의노트. 구문 분석과 파서, 확률적 언어 모델과 RNN 기반 언어 모델, Seq2Seq를 정리했다."
+image: /assets/images/6656b9f0fe23ef252f201f27.png
+redirect_from:
+  - /posts/35/
+  - /tistory/35/
 ---
 {% raw %}
 <blockquote data-ke-style="style1"><p data-ke-size="size16"><span style="font-family: 'Noto Serif KR';"><p>위 강의노트는 고려대학교 산업경영공학부 대학원 강필성 교수님의<br/><a href="https://www.youtube.com/playlist?list=PLetSlH8YjIfVzHuSXtG4jAC2zbEAErXWm">비정형데이터분석 (Text Analytics)</a> 을 듣고 정리한 강의노트입니다.</p>
@@ -23,7 +28,7 @@ permalink: /posts/35/
 </ul>
 <h3>Parsing Representation</h3>
 <ul>
-<li>Tree vs List<br/><img alt="" src="/assets/images/6656b9f0fe23ef252f201f27.png"/></li>
+<li>Tree vs List<br/><img alt="John ate the apple 문장의 구문 분석을 트리와 리스트 형태로 나타낸 그림" src="/assets/images/6656b9f0fe23ef252f201f27.webp"/></li>
 <li>Meaning<ul>
 <li>문장 S는 명사절 NP와 동사절 VP로 구성된다.</li>
 <li>명사절은 이름(John)을 가진다.</li>
@@ -37,14 +42,14 @@ permalink: /posts/35/
 <li>Lexical ambiguity (어휘적 모호성)<ul>
 <li>하나의 같은 단어가 서로 다른 형태소(품사)로 사용됨</li>
 <li>어휘적 모호성이 구조적 모호성(structural ambiguity)을 야기함</li>
-<li><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="940" data-origin-width="1948"><span data-phocus="https://blog.kakaocdn.net/dna/b7ohqD/btsIiPua9QZ/AAAAAAAAAAAAAAAAAAAAALfFOyVMWWzLOnduCq5neBcpf-uzgNuT5VcIWjjSVPXz/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=j0j3FgaPsQGqII%2F1Mo0pzMV1GJU%3D" data-url="https://blog.kakaocdn.net/dna/b7ohqD/btsIiPua9QZ/AAAAAAAAAAAAAAAAAAAAALfFOyVMWWzLOnduCq5neBcpf-uzgNuT5VcIWjjSVPXz/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=j0j3FgaPsQGqII%2F1Mo0pzMV1GJU%3D"><img data-origin-height="940" data-origin-width="1948" height="940" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/c7a710a95b8eef135b6bcb56.png" width="1948"/></span></figure>
+<li><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="940" data-origin-width="1948"><span data-phocus="https://blog.kakaocdn.net/dna/b7ohqD/btsIiPua9QZ/AAAAAAAAAAAAAAAAAAAAALfFOyVMWWzLOnduCq5neBcpf-uzgNuT5VcIWjjSVPXz/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=j0j3FgaPsQGqII%2F1Mo0pzMV1GJU%3D" data-url="https://blog.kakaocdn.net/dna/b7ohqD/btsIiPua9QZ/AAAAAAAAAAAAAAAAAAAAALfFOyVMWWzLOnduCq5neBcpf-uzgNuT5VcIWjjSVPXz/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=j0j3FgaPsQGqII%2F1Mo0pzMV1GJU%3D"><img decoding="async" alt="Time flies like an arrow 문장이 두 가지 구문 트리로 분석되는 어휘적 모호성 예시" data-origin-height="940" data-origin-width="1948" height="940" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/c7a710a95b8eef135b6bcb56.webp" width="1948"/></span></figure>
 </li>
 </ul>
 </li>
 <li>Structural ambiguity (구조적 모호성)<ul>
 <li>하나의 문장이 다른 방식으로 이해될 수 있음</li>
 <li>품사를 전부 동일하게 태깅되지만 다른 의미로 해석됨</li>
-<li><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="1448" data-origin-width="2016"><span data-phocus="https://blog.kakaocdn.net/dna/c6W0lv/btsIizru0Ki/AAAAAAAAAAAAAAAAAAAAADku4aV5ozUoD9ycnFHCy3RuSajzKTe4hK35HrPOHwXI/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=BlUzR9td0m7wLAcFLGQr1puWZeA%3D" data-url="https://blog.kakaocdn.net/dna/c6W0lv/btsIizru0Ki/AAAAAAAAAAAAAAAAAAAAADku4aV5ozUoD9ycnFHCy3RuSajzKTe4hK35HrPOHwXI/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=BlUzR9td0m7wLAcFLGQr1puWZeA%3D"><img data-origin-height="1448" data-origin-width="2016" height="1448" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/26f3414febce7f9dd4faeb48.png" width="2016"/></span></figure>
+<li><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="1448" data-origin-width="2016"><span data-phocus="https://blog.kakaocdn.net/dna/c6W0lv/btsIizru0Ki/AAAAAAAAAAAAAAAAAAAAADku4aV5ozUoD9ycnFHCy3RuSajzKTe4hK35HrPOHwXI/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=BlUzR9td0m7wLAcFLGQr1puWZeA%3D" data-url="https://blog.kakaocdn.net/dna/c6W0lv/btsIizru0Ki/AAAAAAAAAAAAAAAAAAAAADku4aV5ozUoD9ycnFHCy3RuSajzKTe4hK35HrPOHwXI/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=BlUzR9td0m7wLAcFLGQr1puWZeA%3D"><img decoding="async" alt="John saw Mary in the park 문장의 두 가지 구문 트리로 본 구조적 모호성 예시" data-origin-height="1448" data-origin-width="2016" height="1448" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/26f3414febce7f9dd4faeb48.webp" width="2016"/></span></figure>
 </li>
 </ul>
 </li>

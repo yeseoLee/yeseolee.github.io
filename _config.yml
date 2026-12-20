@@ -7,7 +7,12 @@ lang: ko
 timezone: Asia/Seoul
 future: true
 google_analytics: G-TXJ3SJ3DQ1
+logo: /assets/images/favicon-192.png
 defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/og-default.png
   - scope:
       path: google8704830f08240cc4.html
     values:
@@ -23,6 +28,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
 sass:
   style: compressed
 exclude:

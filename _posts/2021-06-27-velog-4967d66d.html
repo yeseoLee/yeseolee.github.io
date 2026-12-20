@@ -6,7 +6,12 @@ categories:
 - CS
 source_url: https://velog.io/@yeseolee/python-자료구조-우선순위-큐Priority-Queue
 source_blog: velog
-permalink: /posts/4967d66d/
+permalink: /posts/python-priority-queue/
+description: "우선순위 큐의 구현 방법별 시간 복잡도를 비교하고 파이썬 사용법과 백준 1715 카드 정렬하기 예제를 정리했다."
+image: /assets/images/91ed455e2678463d3705ceed.png
+redirect_from:
+  - /posts/4967d66d/
+  - /velog/4967d66d/
 ---
 {% raw %}
 <h2>💡 우선순위 큐 (Priority Queue)</h2>
@@ -48,7 +53,7 @@ print(que,get()[1]) # tuple에서 값 반환
 </code></pre>
 <h3>📌 예시- BOJ 1715 카드 정렬하기</h3>
 <p><img alt="BOJ1715문제" src="/assets/images/91ed455e2678463d3705ceed.png"/>
-<img alt="BOJ1715입출력예시" src="/assets/images/8821736eec496317d369e18b.png"/></p>
+<img decoding="async" loading="lazy" alt="BOJ1715입출력예시" src="/assets/images/8821736eec496317d369e18b.png"/></p>
 <p>가장 작은 값 두 개를 꺼내서 더하고 다시 집어넣은 후, 그 비용을 저장한다. 새로 넣은 값과 나머지 값들 중 다시 가장 작은 값을 두 개 꺼내서 더하는 과정을 반복하면 가장 최소 비용이 구해진다.
 결국 모든 값을 한 번씩 더해야 하고 먼저 더해진 비용은 반복되기 때문에 최소인 값을 우선적으로 더해가면 된다.</p>
 <pre><code class="language-python">import sys

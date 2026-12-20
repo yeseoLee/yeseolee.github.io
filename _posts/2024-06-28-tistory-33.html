@@ -6,7 +6,12 @@ categories:
 - Text Analytics
 source_url: https://ohge.tistory.com/33
 source_blog: tistory
-permalink: /posts/33/
+permalink: /posts/text-analytics-02-2-text-preprocessing-part-2/
+description: "Text Analytics 강의노트. 문장 분리, 토큰화, 형태소 분석, 품사 태깅 등 어휘 분석 과정을 정리했다."
+image: /assets/images/070c569d143b82c719b0c38b.png
+redirect_from:
+  - /posts/33/
+  - /tistory/33/
 ---
 {% raw %}
 <blockquote data-ke-style="style1"><p data-ke-size="size16"><span style="font-family: 'Noto Serif KR';"><p>위 강의노트는 고려대학교 산업경영공학부 대학원 강필성 교수님의<br/><a href="https://www.youtube.com/playlist?list=PLetSlH8YjIfVzHuSXtG4jAC2zbEAErXWm">비정형데이터분석 (Text Analytics)</a> 을 듣고 정리한 강의노트입니다.</p>
@@ -56,7 +61,7 @@ permalink: /posts/33/
 <li>Semantics(의미 분석)이 중요한 상황에서 사용</li>
 </ul>
 </li>
-<li>e.g.)<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="1082" data-origin-width="1740"><span data-phocus="https://blog.kakaocdn.net/dna/bnJPQh/btsIfeaEqSO/AAAAAAAAAAAAAAAAAAAAACEvx2RbnmPc8DniwxjLFGJd7OPhsdPBobcpUfxf0PJF/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=WaJi%2FApI%2B7POZN%2FpgCw9uWFphxA%3D" data-url="https://blog.kakaocdn.net/dna/bnJPQh/btsIfeaEqSO/AAAAAAAAAAAAAAAAAAAAACEvx2RbnmPc8DniwxjLFGJd7OPhsdPBobcpUfxf0PJF/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=WaJi%2FApI%2B7POZN%2FpgCw9uWFphxA%3D"><img data-origin-height="1082" data-origin-width="1740" height="1082" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/070c569d143b82c719b0c38b.png" width="1740"/></span></figure>
+<li>e.g.)<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="1082" data-origin-width="1740"><span data-phocus="https://blog.kakaocdn.net/dna/bnJPQh/btsIfeaEqSO/AAAAAAAAAAAAAAAAAAAAACEvx2RbnmPc8DniwxjLFGJd7OPhsdPBobcpUfxf0PJF/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=WaJi%2FApI%2B7POZN%2FpgCw9uWFphxA%3D" data-url="https://blog.kakaocdn.net/dna/bnJPQh/btsIfeaEqSO/AAAAAAAAAAAAAAAAAAAAACEvx2RbnmPc8DniwxjLFGJd7OPhsdPBobcpUfxf0PJF/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=WaJi%2FApI%2B7POZN%2FpgCw9uWFphxA%3D"><img alt="Love, Innovation 계열 단어의 Stemming과 Lemmatization 결과 비교표" data-origin-height="1082" data-origin-width="1740" height="1082" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/070c569d143b82c719b0c38b.webp" width="1740"/></span></figure>
 </li>
 </ul>
 <h2>Lexical Analysis 4: Part-of-Speech (POS) Tagging</h2>

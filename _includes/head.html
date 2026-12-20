@@ -15,7 +15,12 @@
 <title>{% if page.title %}{{ page.title | escape }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!-- Pretendard: 페이지에 쓰인 글자 범위의 폰트 조각만 받는 dynamic subset. 렌더링을 막지 않도록 비동기로 적용 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"></noscript>
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
+<link rel="icon" href="{{ '/assets/images/favicon-192.png' | relative_url }}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 {%- if page.extra_css %}
 <!-- 해당 글에서만 쓰는 스타일. 본문에 인라인으로 박혀 있던 CSS를 여기로 뺐음 -->
@@ -42,28 +47,22 @@
 {% endif %}
 
 
-<!-- Mermaid.js 다이어그램 렌더링 지원 -->
+<!-- Mermaid.js 다이어그램: mermaid 코드블록이 있는 페이지에서만 라이브러리를 불러옴 -->
 <script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  document.addEventListener("DOMContentLoaded", function() {
-    // 1. 마크다운의 mermaid 코드블록을 div.mermaid 로 변환
-    document.querySelectorAll("pre code.language-mermaid").forEach(function(code) {
+  document.addEventListener("DOMContentLoaded", async function () {
+    const codes = document.querySelectorAll("pre code.language-mermaid");
+    if (!codes.length) return;
+    codes.forEach(function (code) {
       const pre = code.parentNode;
       const div = document.createElement("div");
       div.className = "mermaid";
       div.textContent = code.textContent;
       pre.parentNode.replaceChild(div, pre);
     });
-
-    // 2. 머메이드 기본 스타일 초기화 (세부 스타일링은 CSS에서 !important로 제어)
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: 'neutral',
-      flowchart: {
-        htmlLabels: true,
-        useMaxWidth: true
-      }
-    });
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs');
+    // 세부 스타일링은 CSS에서 !important로 제어
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral', flowchart: { htmlLabels: true, useMaxWidth: true } });
+    await mermaid.run();
   });
 </script>
 

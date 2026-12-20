@@ -6,7 +6,12 @@ categories:
 - 네이버 부스트캠프 AI Tech 7기
 source_url: https://ohge.tistory.com/47
 source_blog: tistory
-permalink: /posts/47/
+permalink: /posts/pytorch-tensor-basics/
+description: "PyTorch 텐서의 생성, 자료형 변환, 인덱싱, 형태 변환, 기본 연산 함수를 예제 코드로 정리했다."
+image: /assets/images/42d77ed119fd68875857299b.png
+redirect_from:
+  - /posts/47/
+  - /tistory/47/
 ---
 {% raw %}
 <h2 data-ke-size="size26">PyTorch를 위한 배경지식</h2>
@@ -110,7 +115,7 @@ new_t = t[:2, :2] # tensor([[1, 2], [4, 5]])
 new_t.is_contiguous() # False
 new_t_cont = new_t.contiguous()
 new_t_cont.is_contiguous() # True</code></pre>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="1596" data-origin-width="1460"><span data-phocus="https://blog.kakaocdn.net/dna/Wt3bI/btsI0S4Mhw3/AAAAAAAAAAAAAAAAAAAAAJJCJgdaIfr5VwIEDZCPNJYl8_fIyeWSNQFTLdQ8dKwJ/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=703D1VHjF93ekTSzVydy8ipj9L0%3D" data-url="https://blog.kakaocdn.net/dna/Wt3bI/btsI0S4Mhw3/AAAAAAAAAAAAAAAAAAAAAJJCJgdaIfr5VwIEDZCPNJYl8_fIyeWSNQFTLdQ8dKwJ/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=703D1VHjF93ekTSzVydy8ipj9L0%3D"><img data-origin-height="1596" data-origin-width="1460" height="1596" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/42d77ed119fd68875857299b.png" width="1460"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="1596" data-origin-width="1460"><span data-phocus="https://blog.kakaocdn.net/dna/Wt3bI/btsI0S4Mhw3/AAAAAAAAAAAAAAAAAAAAAJJCJgdaIfr5VwIEDZCPNJYl8_fIyeWSNQFTLdQ8dKwJ/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=703D1VHjF93ekTSzVydy8ipj9L0%3D" data-url="https://blog.kakaocdn.net/dna/Wt3bI/btsI0S4Mhw3/AAAAAAAAAAAAAAAAAAAAAJJCJgdaIfr5VwIEDZCPNJYl8_fIyeWSNQFTLdQ8dKwJ/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=703D1VHjF93ekTSzVydy8ipj9L0%3D"><img alt="transpose된 텐서와 contiguous() 적용 후의 storage를 비교한 PyTorch 실행 결과" data-origin-height="1596" data-origin-width="1460" height="1596" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/42d77ed119fd68875857299b.png" width="1460"/></span></figure>
 </p>
 <p data-ke-size="size16"><code>contiguous()</code>를 사용하면 연속체로 만들어 주는데, 만약 연속체가 아닌 경우 새로운 <code>storage</code>를 만들어 할당한다.</p>
 <h3 data-ke-size="size23"><code>view()</code></h3>
@@ -267,7 +272,7 @@ print(t4)
 
 print(t4.shape)
 &gt;&gt;&gt; torch.Size([2, 2, 2])</code></pre>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="220" data-origin-width="907"><span data-phocus="https://blog.kakaocdn.net/dna/lnEUg/btsIZQfSFPC/AAAAAAAAAAAAAAAAAAAAAPcZdcunv49NaCSY2jm9_zgJhuV3yw75uhOi9h-ZhSPc/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=e%2FLUWirFmhcx6pdWf2ib9QZSozc%3D" data-url="https://blog.kakaocdn.net/dna/lnEUg/btsIZQfSFPC/AAAAAAAAAAAAAAAAAAAAAPcZdcunv49NaCSY2jm9_zgJhuV3yw75uhOi9h-ZhSPc/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=e%2FLUWirFmhcx6pdWf2ib9QZSozc%3D"><img data-origin-height="220" data-origin-width="907" height="220" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/6f10f386847be5a930c5032c.png" width="907"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="220" data-origin-width="907"><span data-phocus="https://blog.kakaocdn.net/dna/lnEUg/btsIZQfSFPC/AAAAAAAAAAAAAAAAAAAAAPcZdcunv49NaCSY2jm9_zgJhuV3yw75uhOi9h-ZhSPc/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=e%2FLUWirFmhcx6pdWf2ib9QZSozc%3D" data-url="https://blog.kakaocdn.net/dna/lnEUg/btsIZQfSFPC/AAAAAAAAAAAAAAAAAAAAAPcZdcunv49NaCSY2jm9_zgJhuV3yw75uhOi9h-ZhSPc/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=e%2FLUWirFmhcx6pdWf2ib9QZSozc%3D"><img decoding="async" alt="N×K 텐서 두 개를 stack하여 새 차원으로 쌓는 과정을 나타낸 그림" data-origin-height="220" data-origin-width="907" height="220" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/6f10f386847be5a930c5032c.png" width="907"/></span></figure>
 </p>
 <h4 data-ke-size="size20"><code>cat()</code></h4>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
@@ -295,7 +300,7 @@ print(t4)
 
 print(t4.shape)
 &gt;&gt;&gt; torch.Size([2, 4])</code></pre>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="208" data-origin-width="1009"><span data-phocus="https://blog.kakaocdn.net/dna/bmxeTN/btsIZszHYhi/AAAAAAAAAAAAAAAAAAAAAEEA-4ImTATGLdCq2GP4FRTGMMTi7AMr6y1lkM43YF5k/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=Pnr3myWRl4KeRlBywCqEk%2FAVy5E%3D" data-url="https://blog.kakaocdn.net/dna/bmxeTN/btsIZszHYhi/AAAAAAAAAAAAAAAAAAAAAEEA-4ImTATGLdCq2GP4FRTGMMTi7AMr6y1lkM43YF5k/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=Pnr3myWRl4KeRlBywCqEk%2FAVy5E%3D"><img data-origin-height="208" data-origin-width="1009" height="208" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/534a5db11dda8edede10a8a7.png" width="1009"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="208" data-origin-width="1009"><span data-phocus="https://blog.kakaocdn.net/dna/bmxeTN/btsIZszHYhi/AAAAAAAAAAAAAAAAAAAAAEEA-4ImTATGLdCq2GP4FRTGMMTi7AMr6y1lkM43YF5k/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=Pnr3myWRl4KeRlBywCqEk%2FAVy5E%3D" data-url="https://blog.kakaocdn.net/dna/bmxeTN/btsIZszHYhi/AAAAAAAAAAAAAAAAAAAAAEEA-4ImTATGLdCq2GP4FRTGMMTi7AMr6y1lkM43YF5k/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=Pnr3myWRl4KeRlBywCqEk%2FAVy5E%3D"><img decoding="async" alt="N×K 텐서 두 개를 cat으로 기존 차원 방향으로 이어 붙이는 과정을 나타낸 그림" data-origin-height="208" data-origin-width="1009" height="208" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/534a5db11dda8edede10a8a7.png" width="1009"/></span></figure>
 </p>
 <p data-ke-size="size16">이미지 출처: <a href="https://sanghyu.tistory.com/85">https://sanghyu.tistory.com/85</a></p>
 <h3 data-ke-size="size23">Tensor 확장</h3>

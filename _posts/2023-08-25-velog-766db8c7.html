@@ -6,7 +6,12 @@ categories:
 - CS
 source_url: https://velog.io/@yeseolee/3-Way-4-Way-HandshakeTCP-연결-설정과-해제
 source_blog: velog
-permalink: /posts/766db8c7/
+permalink: /posts/cs-tcp-3-way-4-way-handshake/
+description: "TCP 연결 상태와 3-Way Handshake로 연결을 맺고 4-Way Handshake로 해제하는 과정을 정리했다."
+image: /assets/images/607a4df72d2508f355849148.png
+redirect_from:
+  - /posts/766db8c7/
+  - /velog/766db8c7/
 ---
 {% raw %}
 <h1>3-Way, 4-Way Handshake(TCP 연결 설정과 해제)</h1>
@@ -92,7 +97,7 @@ permalink: /posts/766db8c7/
 <li>수신을 확인하기 위해 <code>ACK</code>패킷 송신</li>
 <li>클라이언트는 더 이상 서버로 데이터를 받지 않을 것임을 인지</li>
 </ul>
-<p><img alt="TCP-Connection-Termination.png" src="/assets/images/74b5cb81eb26e1df3b247277.png"/></p>
+<p><img decoding="async" loading="lazy" alt="TCP-Connection-Termination.png" src="/assets/images/74b5cb81eb26e1df3b247277.png"/></p>
 <p>http://www.tcpipguide.com/free/t_TCPConnectionTermination-2.htm</p>
 <h2>TIME_WAIT</h2>
 <ul>
@@ -111,7 +116,7 @@ permalink: /posts/766db8c7/
 <ol>
 <li>
 <p><strong>Packet Delay</strong>에 의해서 새로운 Connection이 이전 Connection의 영향을 받는 상황</p>
-<p><img alt="[그림 1] TCP Connection Issue with Packet Delay" src="/assets/images/7a5012264186f479b20b56de.png"/></p>
+<p><img decoding="async" loading="lazy" alt="[그림 1] TCP Connection Issue with Packet Delay" src="/assets/images/7a5012264186f479b20b56de.png"/></p>
 <ul>
 <li>붉은 선으로 표시 된 Client가 전송한 SEQ=3 Packet이 지연됨</li>
 <li>Client와 Server가 기존의 Connection을 종료하고 새로운 Connection을 맺음</li>
@@ -122,7 +127,7 @@ permalink: /posts/766db8c7/
 </li>
 <li>
 <p>원격 종단의 연결이 닫혔는지 확인해야할 경우 (TCP 4-Way Handshake의 마지막 <code>ACK</code> Flag가 Server(<strong>Passive Closer</strong>)에게 전달되지 않아 Server가 <code>LAST_ACK</code> 상태를 유지하는 상황)</p>
-<p><img alt="[그림 2] TCP Connection Issue with Lost Last ACK in 4Way Handshake" src="/assets/images/640d62080858dffdf852c183.png"/></p>
+<p><img decoding="async" loading="lazy" alt="[그림 2] TCP Connection Issue with Lost Last ACK in 4Way Handshake" src="/assets/images/640d62080858dffdf852c183.png"/></p>
 <ul>
 <li>Server의 <code>LAST_ACK</code> 상태가 <strong>Timeout</strong>에 의해서 <code>CLOSED</code> 상태로 변경 되기전, Client는 새로운 Connection을 위해서 동일한 Local IP/Port를 이용하여 Server에게 <code>SYN</code> Flag를 전송</li>
 <li><code>LAST_ACK</code> 상태의 Server는 <code>SYN</code> Flag를 받을 경우 <code>RST</code> FLAG를 전송하여 Connection 생성을 막기 때문에 새로운 Connection 생성 실패</li>

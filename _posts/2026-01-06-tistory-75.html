@@ -6,7 +6,12 @@ categories:
 - 논문읽기
 source_url: https://ohge.tistory.com/75
 source_blog: tistory
-permalink: /posts/75/
+permalink: /posts/paper-review-minirag/
+description: "소형 언어 모델로도 동작하도록 이종 그래프 인덱스와 경량 검색을 설계한 MiniRAG 논문을 리뷰했다."
+image: /assets/images/6a4676ff8e7088a650dd5632.png
+redirect_from:
+  - /posts/75/
+  - /tistory/75/
 ---
 {% raw %}
 <h2>ABSTRACT &amp; INTRODUCTION</h2>
@@ -27,12 +32,12 @@ permalink: /posts/75/
 </ul>
 </li>
 </ul>
-<p><figure class="imageblock alignCenter" width="100%"><span data-phocus="https://blog.kakaocdn.net/dna/kB0zY/dJMcagKXPMW/AAAAAAAAAAAAAAAAAAAAAEoLAYTPpemzvIH52NHHVQqzECL3UePD_bHda2uOnWKz/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=ioxaj8uqwis%2Br0i1yiOIOdgg3q0%3D" data-url="https://blog.kakaocdn.net/dna/kB0zY/dJMcagKXPMW/AAAAAAAAAAAAAAAAAAAAAEoLAYTPpemzvIH52NHHVQqzECL3UePD_bHda2uOnWKz/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=ioxaj8uqwis%2Br0i1yiOIOdgg3q0%3D"><img onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/768adbdb790460fa0cfad3bf.webp" width="100%"/></span></figure>
+<p><figure class="imageblock alignCenter" width="100%"><span data-phocus="https://blog.kakaocdn.net/dna/kB0zY/dJMcagKXPMW/AAAAAAAAAAAAAAAAAAAAAEoLAYTPpemzvIH52NHHVQqzECL3UePD_bHda2uOnWKz/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=ioxaj8uqwis%2Br0i1yiOIOdgg3q0%3D" data-url="https://blog.kakaocdn.net/dna/kB0zY/dJMcagKXPMW/AAAAAAAAAAAAAAAAAAAAAEoLAYTPpemzvIH52NHHVQqzECL3UePD_bHda2uOnWKz/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=ioxaj8uqwis%2Br0i1yiOIOdgg3q0%3D"><img alt="이종 그래프 인덱싱, 경량 그래프 기반 검색, 답변 생성으로 이어지는 MiniRAG 전체 구조도" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/768adbdb790460fa0cfad3bf.webp" width="100%"/></span></figure>
 </p>
 <hr/>
 <h2>THE MINIRAG FRAMEWORK (방법론)</h2>
 <p>MiniRAG는 크게 <strong>인덱싱(Indexing)</strong>과 <strong>검색(Retrieval)</strong> 두 가지 단계에서 방법론을 제안한다.</p>
-<p><figure class="imageblock alignCenter" width="100%"><span data-phocus="https://blog.kakaocdn.net/dna/pzBHU/dJMcahJR334/AAAAAAAAAAAAAAAAAAAAALJSgVGEOmWMZE628BrUD82Ts0X8TKfqIqBppof0qyLj/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=dx7Xux%2BbtwNY5frXnLVKCXS5OZg%3D" data-url="https://blog.kakaocdn.net/dna/pzBHU/dJMcahJR334/AAAAAAAAAAAAAAAAAAAAALJSgVGEOmWMZE628BrUD82Ts0X8TKfqIqBppof0qyLj/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=dx7Xux%2BbtwNY5frXnLVKCXS5OZg%3D"><img onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/6a4676ff8e7088a650dd5632.png" width="100%"/></span></figure>
+<p><figure class="imageblock alignCenter" width="100%"><span data-phocus="https://blog.kakaocdn.net/dna/pzBHU/dJMcahJR334/AAAAAAAAAAAAAAAAAAAAALJSgVGEOmWMZE628BrUD82Ts0X8TKfqIqBppof0qyLj/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=dx7Xux%2BbtwNY5frXnLVKCXS5OZg%3D" data-url="https://blog.kakaocdn.net/dna/pzBHU/dJMcahJR334/AAAAAAAAAAAAAAAAAAAAALJSgVGEOmWMZE628BrUD82Ts0X8TKfqIqBppof0qyLj/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=dx7Xux%2BbtwNY5frXnLVKCXS5OZg%3D"><img decoding="async" loading="lazy" alt="LLM과 달리 SLM이 인덱싱과 답변 단계에서 보이는 한계를 비교한 예시 Figure 2" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/6a4676ff8e7088a650dd5632.webp" width="100%"/></span></figure>
 <br/>Indexing과 Answering의 한계</p>
 <h3>1. Semantic-Aware Heterogeneous Graph Indexing (인덱싱)</h3>
 <ul>

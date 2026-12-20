@@ -6,7 +6,12 @@ categories:
 - Text Analytics
 source_url: https://ohge.tistory.com/31
 source_blog: tistory
-permalink: /posts/31/
+permalink: /posts/text-analytics-01-2-introduction-part-2/
+description: "Text Analytics 강의노트. 데이터 수집과 문장·토큰 단위 전처리, 불용어와 어간·표제어 추출, 문서 변환 과정을 정리했다."
+image: /assets/images/8e821aa80e065537203bef6e.png
+redirect_from:
+  - /posts/31/
+  - /tistory/31/
 ---
 {% raw %}
 <blockquote data-ke-style="style1"><p data-ke-size="size16"><span style="font-family: 'Noto Serif KR';"><p>위 강의노트는 고려대학교 산업경영공학부 대학원 강필성 교수님의<br/><a href="https://www.youtube.com/playlist?list=PLetSlH8YjIfVzHuSXtG4jAC2zbEAErXWm">비정형데이터분석 (Text Analytics)</a> 을 듣고 정리한 강의노트입니다.</p>
@@ -77,7 +82,7 @@ permalink: /posts/31/
 <ul>
 <li>Bag-of-words: 각 문장에서 단어의 등장 횟수를 세어 벡터로 표현 (단어 모음)</li>
 <li>Word Weighting: 특정 단어가 어떤 문서에서 얼마나 중요한지 가중치로 표현<ul>
-<li>TF-IDF (Term frequency and inverse document frequency)<br/>단어 W가 문서 D에서는 자주 등장하지만 Corpus에서는 적게 등장해야 TF-IDF가 커지고, 즉 단어 W가 문서 D를 얼마나 특징지어줄 수 있냐이다.<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="714" data-origin-width="1806"><span data-phocus="https://blog.kakaocdn.net/dna/bwk7ty/btsIdw2vmQI/AAAAAAAAAAAAAAAAAAAAAEMD68YK_JNXbTk0K6KzhVoidpNY8orbWUajBBbgZCn4/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=BzVdDskUMSSNpGAp4qiey5qUJGo%3D" data-url="https://blog.kakaocdn.net/dna/bwk7ty/btsIdw2vmQI/AAAAAAAAAAAAAAAAAAAAAEMD68YK_JNXbTk0K6KzhVoidpNY8orbWUajBBbgZCn4/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=BzVdDskUMSSNpGAp4qiey5qUJGo%3D"><img data-origin-height="714" data-origin-width="1806" height="714" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/8e821aa80e065537203bef6e.png" width="1806"/></span></figure>
+<li>TF-IDF (Term frequency and inverse document frequency)<br/>단어 W가 문서 D에서는 자주 등장하지만 Corpus에서는 적게 등장해야 TF-IDF가 커지고, 즉 단어 W가 문서 D를 얼마나 특징지어줄 수 있냐이다.<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="714" data-origin-width="1806"><span data-phocus="https://blog.kakaocdn.net/dna/bwk7ty/btsIdw2vmQI/AAAAAAAAAAAAAAAAAAAAAEMD68YK_JNXbTk0K6KzhVoidpNY8orbWUajBBbgZCn4/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=BzVdDskUMSSNpGAp4qiey5qUJGo%3D" data-url="https://blog.kakaocdn.net/dna/bwk7ty/btsIdw2vmQI/AAAAAAAAAAAAAAAAAAAAAEMD68YK_JNXbTk0K6KzhVoidpNY8orbWUajBBbgZCn4/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=BzVdDskUMSSNpGAp4qiey5qUJGo%3D"><img alt="TF-IDF 수식과 TF, IDF 각 항의 의미를 설명한 그림" data-origin-height="714" data-origin-width="1806" height="714" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/8e821aa80e065537203bef6e.webp" width="1806"/></span></figure>
 </li>
 </ul>
 </li>

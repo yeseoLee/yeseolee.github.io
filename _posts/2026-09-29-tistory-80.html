@@ -6,10 +6,14 @@ categories:
 - 개발
 source_url: https://ohge.tistory.com/80
 source_blog: tistory
-permalink: /posts/80/
+permalink: /posts/jev-decision-model/
+description: "생성하지 않고 판단만 하는 의사결정 모델 Jev와 이를 공개 가중치로 구현한 오픈 프로젝트들의 구조와 차이를 정리했다."
+redirect_from:
+  - /posts/80/
+  - /tistory/80/
 ---
 {% raw %}
-<p><figure class="imageblock alignCenter" data-filename="7mrsdG0GLSmP4CPp-3qgg-xStnevOwMXQwUiIuM_aRIwXXJ7VOV_KxzaLrrfjFCNoj5U-RvaiXKkhQc4xNl9Ui6pNnJxOsxsB1bPEzCYFI-OjG8MtDTpYRil4KDfSD9wcQdT7vBHrXXM9tyNaCF1XA.svg" data-ke-mobilestyle="widthOrigin" data-origin-height="120" data-origin-width="312"><span data-phocus="https://blog.kakaocdn.net/dna/VW5Bd/dJMb992nmuv/AAAAAAAAAAAAAAAAAAAAAJc_llaNxyQfJonIHNMCI5wf9FC6YKsH830_Iz_G57sw/tfile.svg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=TOCsdnyNUuPFG6LAqdfc8mSzcWg%3D" data-url="https://blog.kakaocdn.net/dna/VW5Bd/dJMb992nmuv/AAAAAAAAAAAAAAAAAAAAAJc_llaNxyQfJonIHNMCI5wf9FC6YKsH830_Iz_G57sw/tfile.svg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=TOCsdnyNUuPFG6LAqdfc8mSzcWg%3D"><img data-filename="7mrsdG0GLSmP4CPp-3qgg-xStnevOwMXQwUiIuM_aRIwXXJ7VOV_KxzaLrrfjFCNoj5U-RvaiXKkhQc4xNl9Ui6pNnJxOsxsB1bPEzCYFI-OjG8MtDTpYRil4KDfSD9wcQdT7vBHrXXM9tyNaCF1XA.svg" data-origin-height="120" data-origin-width="312" height="120" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/aed1402c1f4cdde5fef670b3.svg" width="312"/></span></figure>
+<p><figure class="imageblock alignCenter" data-filename="7mrsdG0GLSmP4CPp-3qgg-xStnevOwMXQwUiIuM_aRIwXXJ7VOV_KxzaLrrfjFCNoj5U-RvaiXKkhQc4xNl9Ui6pNnJxOsxsB1bPEzCYFI-OjG8MtDTpYRil4KDfSD9wcQdT7vBHrXXM9tyNaCF1XA.svg" data-ke-mobilestyle="widthOrigin" data-origin-height="120" data-origin-width="312"><span data-phocus="https://blog.kakaocdn.net/dna/VW5Bd/dJMb992nmuv/AAAAAAAAAAAAAAAAAAAAAJc_llaNxyQfJonIHNMCI5wf9FC6YKsH830_Iz_G57sw/tfile.svg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=TOCsdnyNUuPFG6LAqdfc8mSzcWg%3D" data-url="https://blog.kakaocdn.net/dna/VW5Bd/dJMb992nmuv/AAAAAAAAAAAAAAAAAAAAAJc_llaNxyQfJonIHNMCI5wf9FC6YKsH830_Iz_G57sw/tfile.svg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=TOCsdnyNUuPFG6LAqdfc8mSzcWg%3D"><img alt="큐브 모양 아이콘과 워드마크로 이루어진 Jev 로고" data-filename="7mrsdG0GLSmP4CPp-3qgg-xStnevOwMXQwUiIuM_aRIwXXJ7VOV_KxzaLrrfjFCNoj5U-RvaiXKkhQc4xNl9Ui6pNnJxOsxsB1bPEzCYFI-OjG8MtDTpYRil4KDfSD9wcQdT7vBHrXXM9tyNaCF1XA.svg" data-origin-height="120" data-origin-width="312" height="120" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/aed1402c1f4cdde5fef670b3.svg" width="312"/></span></figure>
 </p>
 <p data-ke-size="size16">최근 <b>Jev</b>를 시작으로 생성하지 않고 판단만 수행하는 <b>Decision Model</b>이 주목받고 있다.</p>
 <p data-ke-size="size16">결론부터 말하면, 바닥부터 새로 배워야 할 신기술이 등장한 것은 아니니 안심해도 좋다.</p>

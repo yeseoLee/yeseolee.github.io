@@ -6,7 +6,12 @@ categories:
 - 네이버 부스트캠프 AI Tech 7기
 source_url: https://ohge.tistory.com/56
 source_blog: tistory
-permalink: /posts/56/
+permalink: /posts/word2vec-cbow-vs-skip-gram/
+description: "원-핫 인코딩과 분산 표현을 비교하고 Word2Vec의 CBOW와 Skip-gram 구조와 학습 방식을 정리했다."
+image: /assets/images/f670f0475679cf7be74b7901.png
+redirect_from:
+  - /posts/56/
+  - /tistory/56/
 ---
 {% raw %}
 <h1>Word Embedding</h1>
@@ -46,7 +51,7 @@ permalink: /posts/56/
 <li>임베딩 레이어W (V x M)를 거쳐 저차원 밀집 벡터(dense vector)로 변환한다.</li>
 <li>각 단어의 임베딩 벡터를 합산하거나 평균을 내어 하나의 벡터로 결합한다.</li>
 <li>가중치 행렬 W` (M x V)와 곱한 뒤 소프트맥스(softmax) 함수를 통과하여 스코어벡터를 구한다.</li>
-<li><b>교차 엔트로피(Cross Entropy) 손실 함수</b> 를 사용하여 중심 단어의 원-핫 벡터와 스코어 벡터 사이의 오차를 줄이기 위해 가중치를 조정한다. (= 역전파를 수행하여 W와 W`를 학습한다.)<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="230" data-origin-width="548"><span data-phocus="https://blog.kakaocdn.net/dna/cD33ZB/btsJjX6fwJC/AAAAAAAAAAAAAAAAAAAAAK-fBOqdCNDEYzBtcQ9NatYOS5p-6_eJCe0a1jz6om7a/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=gjrrU6XxlAmy8SBXtQD4%2B1xFaus%3D" data-url="https://blog.kakaocdn.net/dna/cD33ZB/btsJjX6fwJC/AAAAAAAAAAAAAAAAAAAAAK-fBOqdCNDEYzBtcQ9NatYOS5p-6_eJCe0a1jz6om7a/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=gjrrU6XxlAmy8SBXtQD4%2B1xFaus%3D"><img data-origin-height="230" data-origin-width="548" height="230" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/f670f0475679cf7be74b7901.png" width="548"/></span></figure>
+<li><b>교차 엔트로피(Cross Entropy) 손실 함수</b> 를 사용하여 중심 단어의 원-핫 벡터와 스코어 벡터 사이의 오차를 줄이기 위해 가중치를 조정한다. (= 역전파를 수행하여 W와 W`를 학습한다.)<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="230" data-origin-width="548"><span data-phocus="https://blog.kakaocdn.net/dna/cD33ZB/btsJjX6fwJC/AAAAAAAAAAAAAAAAAAAAAK-fBOqdCNDEYzBtcQ9NatYOS5p-6_eJCe0a1jz6om7a/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=gjrrU6XxlAmy8SBXtQD4%2B1xFaus%3D" data-url="https://blog.kakaocdn.net/dna/cD33ZB/btsJjX6fwJC/AAAAAAAAAAAAAAAAAAAAAK-fBOqdCNDEYzBtcQ9NatYOS5p-6_eJCe0a1jz6om7a/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=gjrrU6XxlAmy8SBXtQD4%2B1xFaus%3D"><img alt="주변 단어 원-핫 벡터로 중심 단어 sat을 예측하는 CBOW 구조" data-origin-height="230" data-origin-width="548" height="230" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/f670f0475679cf7be74b7901.png" width="548"/></span></figure>
 <br/><span style="color: gray;">이미지 출처: <a href="https://wikidocs.net/22660">https://wikidocs.net/22660</a></span></li>
 </ol>
 </li>
@@ -56,7 +61,7 @@ permalink: /posts/56/
 <li>한 단어로 주변 단어들을 예측하기 때문에 투사층에서 벡터들의 평균을 구하는 과정이 없다.</li>
 <li>log probability를 최대화 (k번째 단어가 주어졌을 때 k 앞뒤로 주어지는 단어들의 생성확률을 높이는 것)</li>
 <li>나머지 과정은 CBOW와 동일한데, 특히 Skip-gram 모델에서 출력 측 가중치 W`는 버리고 입력 측 가중치 W만 최종 단어의 분산 표현으로 사용한다.</li>
-<li>전반적으로 Skip-gram이 CBOW보다 성능이 좋다고 알려져 있다.<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/pOX66/btsJkMwlxGi/AAAAAAAAAAAAAAAAAAAAAM73Pm1OkxKAcFCXnLiHWQRm7SSe9Pl8aPD6_aDIFUh5/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=sRi4V7A4kBIoKLqpu2fd5X5FgT8%3D" data-url="https://blog.kakaocdn.net/dna/pOX66/btsJkMwlxGi/AAAAAAAAAAAAAAAAAAAAAM73Pm1OkxKAcFCXnLiHWQRm7SSe9Pl8aPD6_aDIFUh5/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=sRi4V7A4kBIoKLqpu2fd5X5FgT8%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/ca0adf9c5a161f4c0b93f2d1.png"/></span></figure>
+<li>전반적으로 Skip-gram이 CBOW보다 성능이 좋다고 알려져 있다.<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/pOX66/btsJkMwlxGi/AAAAAAAAAAAAAAAAAAAAAM73Pm1OkxKAcFCXnLiHWQRm7SSe9Pl8aPD6_aDIFUh5/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=sRi4V7A4kBIoKLqpu2fd5X5FgT8%3D" data-url="https://blog.kakaocdn.net/dna/pOX66/btsJkMwlxGi/AAAAAAAAAAAAAAAAAAAAAM73Pm1OkxKAcFCXnLiHWQRm7SSe9Pl8aPD6_aDIFUh5/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=sRi4V7A4kBIoKLqpu2fd5X5FgT8%3D"><img decoding="async" alt="중심 단어 sat으로 주변 단어들을 예측하는 Skip-gram 구조" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/ca0adf9c5a161f4c0b93f2d1.png"/></span></figure>
 </li>
 </ul>
 <h2 data-ke-size="size26">Skip-gram와 CBOW 성능 비교</h2>

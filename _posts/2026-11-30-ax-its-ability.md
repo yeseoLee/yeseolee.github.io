@@ -6,6 +6,7 @@ categories:
 - 생각
 permalink: /posts/ax-its-ability/
 description: 취업 준비의 반복 작업을 CLI AI 에이전트와 MCP로 자동화한 노션 문서 「AX, It's ability」를 소개하고, 핵심 사례와 추천 방식을 정리했다.
+image: /assets/images/ax-its-ability/apply-chrome-mcp-log.png
 notion_url: https://weak-flute-1bf.notion.site/Pub-AX-It-s-ability-3fee050f481d804e9358caa83afb5865
 notion_embed_url: ""
 ---
@@ -38,12 +39,12 @@ notion_embed_url: ""
 Notion에 정리해 둔 인적사항, 학력, 경력, 자격증을 에이전트가 읽고 **Chrome MCP로 채용 사이트의 지원서 폼을 직접 채운다.** 자기소개서 작성과 최종 제출은 하지 않고, 인증이나 증빙 업로드처럼 사람이 해야 하는 단계에서는 기다리도록 지시한다. 지원서 한 건을 마칠 때마다 시행착오를 `AGENTS.md`에 기록하기 때문에, 다음 지원은 더 짧은 지시문으로 시작할 수 있다.
 
 <figure>
-  <img src="{{ '/assets/images/ax-its-ability/apply-form-record.webp' | relative_url }}" alt="에이전트가 채용 사이트 지원서 폼을 자동으로 입력하는 화면 녹화" loading="lazy">
+  <img src="{{ '/assets/images/ax-its-ability/apply-form-record.webp' | relative_url }}" alt="에이전트가 채용 사이트 지원서 폼을 자동으로 입력하는 화면 녹화">
   <figcaption>예시 데이터로 지원서를 입력하는 모습. 녹화 후 배속한 영상으로, 실제 작업은 이보다 느리다.</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ '/assets/images/ax-its-ability/apply-chrome-mcp-log.png' | relative_url }}" alt="Chrome DevTools MCP로 공고 화면을 확인하며 작업하는 에이전트 로그" loading="lazy">
+  <img decoding="async" src="{{ '/assets/images/ax-its-ability/apply-chrome-mcp-log.png' | relative_url }}" alt="Chrome DevTools MCP로 공고 화면을 확인하며 작업하는 에이전트 로그" loading="lazy">
   <figcaption>에이전트가 공고 화면을 읽고 필수 자격 요건과 마감 시간을 확인하는 로그</figcaption>
 </figure>
 
@@ -53,11 +54,11 @@ Notion에 정리해 둔 인적사항, 학력, 경력, 자격증을 에이전트�
 
 <div class="figure-row">
   <figure>
-    <img src="{{ '/assets/images/ax-its-ability/tracking-db.png' | relative_url }}" alt="Gmail 채용 메일로 갱신한 지원 현황 Notion DB" loading="lazy">
+    <img decoding="async" src="{{ '/assets/images/ax-its-ability/tracking-db.png' | relative_url }}" alt="Gmail 채용 메일로 갱신한 지원 현황 Notion DB" loading="lazy">
     <figcaption>메일로 갱신한 지원 현황 DB</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/images/ax-its-ability/tracking-chart.png' | relative_url }}" alt="지원 결과 분포를 보여주는 도넛 차트" loading="lazy">
+    <img decoding="async" src="{{ '/assets/images/ax-its-ability/tracking-chart.png' | relative_url }}" alt="지원 결과 분포를 보여주는 도넛 차트" loading="lazy">
     <figcaption>결과 분포 차트 뷰</figcaption>
   </figure>
 </div>

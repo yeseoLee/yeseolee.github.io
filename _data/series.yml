@@ -9,13 +9,13 @@
   slug: thoughts
   display: 생각
   desc: 일에 대한 생각, 기술 리뷰
-  color: "#e11d48"
+  color: "#be123c"
   bg: "#ffe4e6"
 "회고":
   slug: retrospective
   display: 회고
   desc: 한 해와 프로젝트를 돌아보는 글
-  color: "#ea580c"
+  color: "#c2410c"
   bg: "#ffedd5"
 "개발":
   slug: dev
@@ -27,19 +27,19 @@
   slug: boostcamp
   display: 부스트캠프 AI Tech
   desc: 네이버 부스트캠프 AI Tech 7기 학습과 프로젝트 기록
-  color: "#059669"
+  color: "#047857"
   bg: "#d1fae5"
 "Text Analytics":
   slug: text-analytics
   display: Text Analytics
   desc: 강필성 교수님의 비정형데이터분석 강의노트
-  color: "#2563eb"
+  color: "#1d4ed8"
   bg: "#dbeafe"
 "논문읽기":
   slug: papers
   display: 논문읽기
   desc: 인공지능 논문 리뷰
-  color: "#7c3aed"
+  color: "#6d28d9"
   bg: "#ede9fe"
 "CS":
   slug: cs

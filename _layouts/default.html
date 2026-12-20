@@ -207,7 +207,7 @@
         }
       }
       window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      requestAnimationFrame(onScroll);
     })();
 
     // ----- 이미지 라이트박스 줌 (본문 이미지 클릭 시 확대) -----

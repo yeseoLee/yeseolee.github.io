@@ -6,7 +6,12 @@ categories:
 - Text Analytics
 source_url: https://ohge.tistory.com/40
 source_blog: tistory
-permalink: /posts/40/
+permalink: /posts/text-analytics-05-2-word2vec/
+description: "Text Analytics 강의노트. Word2Vec의 CBOW와 Skip-gram 구조, Gradient Ascent를 이용한 학습 방법을 정리했다."
+image: /assets/images/746faae8864cb072fc8bd651.png
+redirect_from:
+  - /posts/40/
+  - /tistory/40/
 ---
 {% raw %}
 <blockquote data-ke-style="style1">
@@ -16,7 +21,7 @@ permalink: /posts/40/
 <h2 data-ke-size="size26">Two Architectures</h2>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>Continuous bag-of-words (CBOW) : 주변 단어들로 한 단어를 예측</li>
-<li><b>Skip-gram</b> : 한 단어로 주변 단어들을 예측<br/>직관적으로 생각했을 때 정보를 더 많이 받아 하나의 단어를 예측하는 CBOW가 더 성능이 좋을 것 같아 보이지만 Skip-gram이 더 좋은 성능을 보이는데, 이는 <b>Gradient flow</b> 관점에서 본다면 CBOW는 하나의 단어에서 주변 단어들의 gradient를 업데이트하는 반면 Skip-gram은 주변 단어들의 정보를 하나의 gradient를 업데이트하는데 사용하기 때문이다.<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="898" data-origin-width="1460"><span data-phocus="https://blog.kakaocdn.net/dna/w1chY/btsIy6bO3yy/AAAAAAAAAAAAAAAAAAAAABP7DGKIIP4vQjtOugbsZeGQWYzZL_7WC0FlEniW49KH/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=93R%2BHwiX7nrwK1nHmfNfLpWg9aE%3D" data-url="https://blog.kakaocdn.net/dna/w1chY/btsIy6bO3yy/AAAAAAAAAAAAAAAAAAAAABP7DGKIIP4vQjtOugbsZeGQWYzZL_7WC0FlEniW49KH/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=93R%2BHwiX7nrwK1nHmfNfLpWg9aE%3D"><img data-origin-height="898" data-origin-width="1460" height="898" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/746faae8864cb072fc8bd651.png" width="1460"/></span></figure>
+<li><b>Skip-gram</b> : 한 단어로 주변 단어들을 예측<br/>직관적으로 생각했을 때 정보를 더 많이 받아 하나의 단어를 예측하는 CBOW가 더 성능이 좋을 것 같아 보이지만 Skip-gram이 더 좋은 성능을 보이는데, 이는 <b>Gradient flow</b> 관점에서 본다면 CBOW는 하나의 단어에서 주변 단어들의 gradient를 업데이트하는 반면 Skip-gram은 주변 단어들의 정보를 하나의 gradient를 업데이트하는데 사용하기 때문이다.<br/><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="898" data-origin-width="1460"><span data-phocus="https://blog.kakaocdn.net/dna/w1chY/btsIy6bO3yy/AAAAAAAAAAAAAAAAAAAAABP7DGKIIP4vQjtOugbsZeGQWYzZL_7WC0FlEniW49KH/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=93R%2BHwiX7nrwK1nHmfNfLpWg9aE%3D" data-url="https://blog.kakaocdn.net/dna/w1chY/btsIy6bO3yy/AAAAAAAAAAAAAAAAAAAAABP7DGKIIP4vQjtOugbsZeGQWYzZL_7WC0FlEniW49KH/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=93R%2BHwiX7nrwK1nHmfNfLpWg9aE%3D"><img alt="Word2Vec의 CBOW와 Skip-gram 모델 구조를 비교한 다이어그램" data-origin-height="898" data-origin-width="1460" height="898" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/746faae8864cb072fc8bd651.png" width="1460"/></span></figure>
 </li>
 </ul>
 <h2 data-ke-size="size26">Skip-gram</h2>

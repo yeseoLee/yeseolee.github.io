@@ -6,13 +6,18 @@ categories:
 - 네이버 부스트캠프 AI Tech 7기
 source_url: https://ohge.tistory.com/64
 source_blog: tistory
-permalink: /posts/64/
+permalink: /posts/boostcamp-level2-mrc-odqa-week2/
+description: "부스트캠프 Level2 MRC 프로젝트 2주차. 베이스라인 정리, Elasticsearch Retriever 구현, 모델 비교와 데이터 클리닝 실험을 회고했다."
+image: /assets/images/2494a63174c3aa02c60baf42.png
+redirect_from:
+  - /posts/64/
+  - /tistory/64/
 ---
 {% raw %}
 <h1>네이버 부스트캠프 AI Tech 9주차</h1>
 <h2 data-ke-size="size26">프로젝트</h2>
 <p data-ke-size="size16">지난 주차에 이어 MRC(Machine Reading Comprehension) ODQA(Open-domain Question Answering) 프로젝트를 진행하고 있다. 강의는 빠르게 지난 주에 마무리하고 이번 주는 계속 프로젝트 작업 중이다.</p>
-<p><figure class="imageblock alignCenter" data-filename="Screenshot 2024-10-18 at 2.38.08 PM.png" data-ke-mobilestyle="widthOrigin" data-origin-height="1480" data-origin-width="1926"><span data-phocus="https://blog.kakaocdn.net/dna/bHgvfI/btsKbzj5Ai8/AAAAAAAAAAAAAAAAAAAAAN-2x0N3zozSeV_3EXPMGllbNvcTILnKBBBGjk8wjdQM/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=MG6fDVGBdrCYtYq2UHw4jHCMCRE%3D" data-url="https://blog.kakaocdn.net/dna/bHgvfI/btsKbzj5Ai8/AAAAAAAAAAAAAAAAAAAAAN-2x0N3zozSeV_3EXPMGllbNvcTILnKBBBGjk8wjdQM/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=MG6fDVGBdrCYtYq2UHw4jHCMCRE%3D"><img data-filename="Screenshot 2024-10-18 at 2.38.08 PM.png" data-origin-height="1480" data-origin-width="1926" height="1480" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/2494a63174c3aa02c60baf42.png" width="1926"/></span></figure>
+<p><figure class="imageblock alignCenter" data-filename="Screenshot 2024-10-18 at 2.38.08 PM.png" data-ke-mobilestyle="widthOrigin" data-origin-height="1480" data-origin-width="1926"><span data-phocus="https://blog.kakaocdn.net/dna/bHgvfI/btsKbzj5Ai8/AAAAAAAAAAAAAAAAAAAAAN-2x0N3zozSeV_3EXPMGllbNvcTILnKBBBGjk8wjdQM/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=MG6fDVGBdrCYtYq2UHw4jHCMCRE%3D" data-url="https://blog.kakaocdn.net/dna/bHgvfI/btsKbzj5Ai8/AAAAAAAAAAAAAAAAAAAAAN-2x0N3zozSeV_3EXPMGllbNvcTILnKBBBGjk8wjdQM/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=MG6fDVGBdrCYtYq2UHw4jHCMCRE%3D"><img alt="작업자로 필터링한 노션 작업 카드 표, 리트리버와 데이터 작업 진행 현황" data-filename="Screenshot 2024-10-18 at 2.38.08 PM.png" data-origin-height="1480" data-origin-width="1926" height="1480" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/2494a63174c3aa02c60baf42.webp" width="1926"/></span></figure>
 </p>
 <p data-ke-size="size16">진행했던 작업:</p>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">

@@ -6,7 +6,12 @@ categories:
 - 논문읽기
 source_url: https://ohge.tistory.com/73
 source_blog: tistory
-permalink: /posts/73/
+permalink: /posts/paper-review-coconut/
+description: "LLM이 추론을 언어 토큰 대신 연속 잠재 공간에서 수행하도록 한 Meta의 COCONUT 논문을 리뷰했다."
+image: /assets/images/3989e4a761f5c6c85a9bbac9.png
+redirect_from:
+  - /posts/73/
+  - /tistory/73/
 ---
 {% raw %}
 <h2 data-ke-size="size26">소개</h2>
@@ -40,7 +45,7 @@ permalink: /posts/73/
 </ul>
 </li>
 </ul>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/b4sfek/btsNGEvTBUu/AAAAAAAAAAAAAAAAAAAAAER5DbHJD5LWQbK7sX49uCErFZr8cWEi2sLaFn0lUaB5/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=q62EdXFNbl8o60WACh%2FfY%2BCx1nM%3D" data-url="https://blog.kakaocdn.net/dna/b4sfek/btsNGEvTBUu/AAAAAAAAAAAAAAAAAAAAAER5DbHJD5LWQbK7sX49uCErFZr8cWEi2sLaFn0lUaB5/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=q62EdXFNbl8o60WACh%2FfY%2BCx1nM%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/3989e4a761f5c6c85a9bbac9.png"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/b4sfek/btsNGEvTBUu/AAAAAAAAAAAAAAAAAAAAAER5DbHJD5LWQbK7sX49uCErFZr8cWEi2sLaFn0lUaB5/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=q62EdXFNbl8o60WACh%2FfY%2BCx1nM%3D" data-url="https://blog.kakaocdn.net/dna/b4sfek/btsNGEvTBUu/AAAAAAAAAAAAAAAAAAAAAER5DbHJD5LWQbK7sX49uCErFZr8cWEi2sLaFn0lUaB5/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=q62EdXFNbl8o60WACh%2FfY%2BCx1nM%3D"><img alt="언어 토큰으로 추론하는 CoT와 hidden state로 추론하는 COCONUT을 비교한 Figure 1" data-origin-height="0" data-origin-width="0" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/3989e4a761f5c6c85a9bbac9.webp"/></span></figure>
 </p>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>COCONUT(Chain of Continuous Thought): 잠재 공간에서의 LLM 추론
@@ -56,7 +61,7 @@ permalink: /posts/73/
 <li><b>Chain-of-thought (CoT) reasoning</b></li>
 <li><b>Latent reasoning in LLMs</b></li>
 </ul>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/OrsWV/btsNGWvWyhu/AAAAAAAAAAAAAAAAAAAAAJoqN9RaLqPrWWdduYWShcye9FXYX_lyLVbcgv9cFwwR/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=CKG%2FMvWXf7QWA1bjMsjU%2FU27CN4%3D" data-url="https://blog.kakaocdn.net/dna/OrsWV/btsNGWvWyhu/AAAAAAAAAAAAAAAAAAAAAJoqN9RaLqPrWWdduYWShcye9FXYX_lyLVbcgv9cFwwR/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=CKG%2FMvWXf7QWA1bjMsjU%2FU27CN4%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/a2a262541a022106850396bf.png"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/OrsWV/btsNGWvWyhu/AAAAAAAAAAAAAAAAAAAAAJoqN9RaLqPrWWdduYWShcye9FXYX_lyLVbcgv9cFwwR/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=CKG%2FMvWXf7QWA1bjMsjU%2FU27CN4%3D" data-url="https://blog.kakaocdn.net/dna/OrsWV/btsNGWvWyhu/AAAAAAAAAAAAAAAAAAAAAJoqN9RaLqPrWWdduYWShcye9FXYX_lyLVbcgv9cFwwR/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=CKG%2FMvWXf7QWA1bjMsjU%2FU27CN4%3D"><img decoding="async" alt="곱셈 예시에서 CoT 단계를 하나씩 제거해 명시적 CoT를 암시적 CoT로 바꾸는 과정" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/a2a262541a022106850396bf.webp"/></span></figure>
 </p>
 <p data-ke-size="size16">From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step [Figure 1]</p>
 <h2 data-ke-size="size26">3. Coconut: Chain of Continuous Thought</h2>
@@ -93,7 +98,7 @@ $$</p>
 </ul>
 </li>
 </ul>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/bXYvKw/btsNHyVBmb2/AAAAAAAAAAAAAAAAAAAAAJr0IxcbpzClDIVDX9ngk6umYxH3AV6GxxNfbaTiTqHw/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=OI5pgA%2FdtwyKpJAcMB1zCZFXjYY%3D" data-url="https://blog.kakaocdn.net/dna/bXYvKw/btsNHyVBmb2/AAAAAAAAAAAAAAAAAAAAAJr0IxcbpzClDIVDX9ngk6umYxH3AV6GxxNfbaTiTqHw/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=OI5pgA%2FdtwyKpJAcMB1zCZFXjYY%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/786aac226841f04698680e22.png"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/bXYvKw/btsNHyVBmb2/AAAAAAAAAAAAAAAAAAAAAJr0IxcbpzClDIVDX9ngk6umYxH3AV6GxxNfbaTiTqHw/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=OI5pgA%2FdtwyKpJAcMB1zCZFXjYY%3D" data-url="https://blog.kakaocdn.net/dna/bXYvKw/btsNHyVBmb2/AAAAAAAAAAAAAAAAAAAAAJr0IxcbpzClDIVDX9ngk6umYxH3AV6GxxNfbaTiTqHw/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=OI5pgA%2FdtwyKpJAcMB1zCZFXjYY%3D"><img decoding="async" alt="추론 단계를 continuous thought로 점차 대체하는 COCONUT 다단계 학습 절차 Figure 2" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/786aac226841f04698680e22.webp"/></span></figure>
 </p>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>latent mode가 끝나면 ($t \ge j$), 입력은 토큰 임베딩을 사용하는 것으로 되돌아간다.
@@ -215,7 +220,7 @@ $$</p>
 </li>
 </ul>
 <h3 data-ke-size="size23">4.3 Baselines and Variants of Coconut</h3>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/s1716/btsNHx3urpo/AAAAAAAAAAAAAAAAAAAAAMIg8M8QH-kdPy_Tvua_-hVHT2uINUY0tnaidN5US6pt/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=WnOsiBmmrncY7e71P04iBR8tsBA%3D" data-url="https://blog.kakaocdn.net/dna/s1716/btsNHx3urpo/AAAAAAAAAAAAAAAAAAAAAMIg8M8QH-kdPy_Tvua_-hVHT2uINUY0tnaidN5US6pt/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=WnOsiBmmrncY7e71P04iBR8tsBA%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/949a297e44922f7c129f9359.png"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/s1716/btsNHx3urpo/AAAAAAAAAAAAAAAAAAAAAMIg8M8QH-kdPy_Tvua_-hVHT2uINUY0tnaidN5US6pt/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=WnOsiBmmrncY7e71P04iBR8tsBA%3D" data-url="https://blog.kakaocdn.net/dna/s1716/btsNHx3urpo/AAAAAAAAAAAAAAAAAAAAAMIg8M8QH-kdPy_Tvua_-hVHT2uINUY0tnaidN5US6pt/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=WnOsiBmmrncY7e71P04iBR8tsBA%3D"><img decoding="async" alt="GSM8k, ProntoQA, ProsQA에서 CoT, No-CoT, iCoT, COCONUT의 정확도와 토큰 수 비교 표" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/949a297e44922f7c129f9359.webp"/></span></figure>
 </p>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li><b>CoT (Chain-of-Thought)</b>:
@@ -274,7 +279,7 @@ $$</p>
 <li>COCONUT은 GSM8k 실험에서 iCoT와 Pause Token 대비 높은 성능을 보였다. CoT와 비교했을 때는 비교적 성능을 유지하면서 토큰 수를 줄일 수 있었다.</li>
 <li>저자의 말에 따르면 CoT는 text space에서 pretraining되고 text space에서 reasoning이 이뤄졌기 때문에 pretraining의 효과를 최대로 활용했지만 COCONUT 방식은 latent space에서 reasoning이 이루어지기 때문에 pretraining의 효과를 최대로 활용하지 못했고, 성능 비교에 있어 불리한 점이 있고, 후속 연구에서 latent space에서 pretraining 하는 것을 시도할 것이라고 합니다.</li>
 <li>하이퍼파라미터 c(하나의 reasoning step에 대한 latent thoughts의 수)를 조정했을 때, 0에서 1로 증가시킴에 따라 모델의 성능이 꾸준히 향상되었다. 잠재 공간에서 CoT와 유사한 연쇄 효과를 관찰할 수 있음을 보여준다.</li>
-<li><img src="/assets/images/7c2533204d646f72f2870ac1.png" width="100%"/></li>
+<li><img decoding="async" loading="lazy" alt="단계당 continuous thought 수에 따른 GSM8k 정확도 변화 그래프 Figure 3" src="/assets/images/7c2533204d646f72f2870ac1.png" width="100%"/></li>
 </ul>
 </li>
 <li><b>Latent reasoning outperforms language reasoning in planning-intensive tasks</b>
@@ -297,7 +302,7 @@ $$</p>
 <li>continuous thoughts의 원래 목적은 잠재 공간에서 생성되어 reasoning에 사용되는 것이지만, Language Token으로 해석하는 데 사용할 수 있다. 즉, reasoning step을 추적할 수 있다.</li>
 <li>그림 4에서 예시로 등장하는 수학 문제 3 × 3 × 60에 대한 reasoning은 9 × 60 또는 3 × 180 이어야 한다.</li>
 <li>첫 번째 continuous thought의 embedding이 "180", "180", "9" 중 하나인 것을 확인할 수 있는데, 이는 다양한 궤적의 분포를 인코딩하여 복잡한 계획이 필요한 추론 문제에서 더 발전된 추론 패턴을 가능하게 만든다.</li>
-<li><img src="/assets/images/be69b7c5dd65295490ed0173.png" width="100%"/></li>
+<li><img decoding="async" loading="lazy" alt="continuous thought를 LM head로 디코딩해 180, 9 등의 토큰 확률을 확인한 사례 Figure 4" src="/assets/images/be69b7c5dd65295490ed0173.webp" width="100%"/></li>
 </ul>
 </li>
 <li>Figure 5
@@ -310,7 +315,7 @@ $$</p>
 <li>CoT의 훈련 목표는 항상 다음 단계의 생성에 집중하여 모델을 근시안적으로 만드는데, COCONUT 훈련의 후반 단계에서는 첫 몇 단계가 숨겨져 있어 모델이 향후 단계를 계획하는 것에 더 집중할 수 있도록 한다.</li>
 </ul>
 </li>
-<li><img src="/assets/images/98d14ac0a27853c7dff24b94.png" width="100%"/></li>
+<li><img decoding="async" loading="lazy" alt="ProsQA에서 COCONUT 변형과 베이스라인의 최종 정답 정확도와 추론 과정 유형 비교 그래프" src="/assets/images/98d14ac0a27853c7dff24b94.webp" width="100%"/></li>
 </ul>
 <h2 data-ke-size="size26">5. Understanding the Latent Reasoning in Coconut</h2>
 <h3 data-ke-size="size23">5.1 Experimental Setup</h3>
@@ -323,7 +328,7 @@ $$</p>
 </li>
 </ul>
 <h3 data-ke-size="size23">5.2 Interpolating between Latent and Language Reasoning</h3>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/rl2c2/btsNGT0yODN/AAAAAAAAAAAAAAAAAAAAALLTeUqSVRsaIex4_IfY2Stwr9ymkHQrR2mzKNrxa3Yl/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=UheXXKHYpIE3Yuu1%2FM3L3BVIqEY%3D" data-url="https://blog.kakaocdn.net/dna/rl2c2/btsNGT0yODN/AAAAAAAAAAAAAAAAAAAAALLTeUqSVRsaIex4_IfY2Stwr9ymkHQrR2mzKNrxa3Yl/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=UheXXKHYpIE3Yuu1%2FM3L3BVIqEY%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/96fa37182a41f75d0b8fb98d.png"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/rl2c2/btsNGT0yODN/AAAAAAAAAAAAAAAAAAAAALLTeUqSVRsaIex4_IfY2Stwr9ymkHQrR2mzKNrxa3Yl/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=UheXXKHYpIE3Yuu1%2FM3L3BVIqEY%3D" data-url="https://blog.kakaocdn.net/dna/rl2c2/btsNGT0yODN/AAAAAAAAAAAAAAAAAAAAALLTeUqSVRsaIex4_IfY2Stwr9ymkHQrR2mzKNrxa3Yl/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=UheXXKHYpIE3Yuu1%2FM3L3BVIqEY%3D"><img decoding="async" alt="ProsQA 그래프 문제에서 CoT, COCONUT(k=1), COCONUT(k=2)의 추론 결과를 비교한 사례 Figure 6" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/96fa37182a41f75d0b8fb98d.webp"/></span></figure>
 </p>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>그림 6을 보면 CoT가 존재하지 않는 경로를 출력하는 할루시네이션을 보인다. COCONUT(k = 1)은 잘못된 목표를 출력하지만, COCONUT(k = 2)이 문제를 성공적으로 해결한다.</li>
@@ -333,7 +338,7 @@ $$</p>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>continuous thoughts은 여러 다음 단계 후보군을 인코딩할 수 있다는 점에서 latent reasoning은 단순한 reasoning chain이 아니라 Search Tree로 해석할 수 있다.</li>
 </ul>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/BjMla/btsNHM68r7a/AAAAAAAAAAAAAAAAAAAAAOD7Qf0hdURHQn7m51ENOhARBT7Acaykgq4-SBVMdByh/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=cbIjVNCsegdLf2O8%2FxYN2kntNaM%3D" data-url="https://blog.kakaocdn.net/dna/BjMla/btsNHM68r7a/AAAAAAAAAAAAAAAAAAAAAOD7Qf0hdURHQn7m51ENOhARBT7Acaykgq4-SBVMdByh/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=cbIjVNCsegdLf2O8%2FxYN2kntNaM%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/a8572129c7b41befec4accec.png"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/BjMla/btsNHM68r7a/AAAAAAAAAAAAAAAAAAAAAOD7Qf0hdURHQn7m51ENOhARBT7Acaykgq4-SBVMdByh/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=cbIjVNCsegdLf2O8%2FxYN2kntNaM%3D" data-url="https://blog.kakaocdn.net/dna/BjMla/btsNHM68r7a/AAAAAAAAAAAAAAAAAAAAAOD7Qf0hdURHQn7m51ENOhARBT7Acaykgq4-SBVMdByh/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=cbIjVNCsegdLf2O8%2FxYN2kntNaM%3D"><img decoding="async" alt="Figure 6 예시의 첫째·둘째 잠재 thought에서 후보 노드별 예측 확률을 보여주는 잠재 탐색 트리" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/a8572129c7b41befec4accec.webp"/></span></figure>
 </p>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>그림 7은 그림 6에 대한 첫번째와 두번째 단계의 가능한 브랜치들을 보여준다.</li>
@@ -346,7 +351,7 @@ $$</p>
 </ul>
 </li>
 </ul>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/zjhpo/btsNGMf1jZK/AAAAAAAAAAAAAAAAAAAAAP5V7NKP0uIEjvCYgbhRjyMes8FCFM5_lETspckmj6OK/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=%2BVyfMrjsHUMeGvcLML9MSfejRnE%3D" data-url="https://blog.kakaocdn.net/dna/zjhpo/btsNGMf1jZK/AAAAAAAAAAAAAAAAAAAAAP5V7NKP0uIEjvCYgbhRjyMes8FCFM5_lETspckmj6OK/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=%2BVyfMrjsHUMeGvcLML9MSfejRnE%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/74151153065896e615edc35a.png"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/zjhpo/btsNGMf1jZK/AAAAAAAAAAAAAAAAAAAAAP5V7NKP0uIEjvCYgbhRjyMes8FCFM5_lETspckmj6OK/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=%2BVyfMrjsHUMeGvcLML9MSfejRnE%3D" data-url="https://blog.kakaocdn.net/dna/zjhpo/btsNGMf1jZK/AAAAAAAAAAAAAAAAAAAAAP5V7NKP0uIEjvCYgbhRjyMes8FCFM5_lETspckmj6OK/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=%2BVyfMrjsHUMeGvcLML9MSfejRnE%3D"><img decoding="async" alt="첫 번째와 두 번째 thought에서 Top 1~3 후보 노드의 누적 확률을 비교한 병렬 탐색 분석 그래프" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/74151153065896e615edc35a.webp"/></span></figure>
 </p>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>그림 8은 병렬 탐색에 대한 첫 번째와 두 번째 thought간의 비교이다. (X축은 확률, Y축은 비중)</li>
@@ -363,7 +368,7 @@ $$</p>
 </ul>
 </li>
 </ul>
-<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/paG1v/btsNGKP5CXj/AAAAAAAAAAAAAAAAAAAAAMue0yMULnFddANQpmBGX_fes_26IGpBASA0nbbHokUn/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=Fy7zGNKE%2BeCTZnnhWThV1TWIbyg%3D" data-url="https://blog.kakaocdn.net/dna/paG1v/btsNGKP5CXj/AAAAAAAAAAAAAAAAAAAAAMue0yMULnFddANQpmBGX_fes_26IGpBASA0nbbHokUn/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=Fy7zGNKE%2BeCTZnnhWThV1TWIbyg%3D"><img data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/649bae1b8be75d04f0e3e510.png"/></span></figure>
+<p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-height="0" data-origin-width="0"><span data-phocus="https://blog.kakaocdn.net/dna/paG1v/btsNGKP5CXj/AAAAAAAAAAAAAAAAAAAAAMue0yMULnFddANQpmBGX_fes_26IGpBASA0nbbHokUn/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=Fy7zGNKE%2BeCTZnnhWThV1TWIbyg%3D" data-url="https://blog.kakaocdn.net/dna/paG1v/btsNGKP5CXj/AAAAAAAAAAAAAAAAAAAAAMue0yMULnFddANQpmBGX_fes_26IGpBASA0nbbHokUn/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1796050799&amp;allow_ip=&amp;allow_referer=&amp;signature=Fy7zGNKE%2BeCTZnnhWThV1TWIbyg%3D"><img decoding="async" alt="첫째·둘째 thought에서 노드 높이에 따른 정답·오답 노드 예측 확률 그래프 Figure 9" data-origin-height="0" data-origin-width="0" loading="lazy" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" src="/assets/images/649bae1b8be75d04f0e3e510.webp"/></span></figure>
 </p>
 <ul data-ke-list-type="disc" style="list-style-type: disc;">
 <li>그림 9 : 테스트 세트 전반에 걸쳐 첫 번째와 두 번째 잠재 추론 단계 동안 모델의 예측 확률과 노드 "높이" 사이의 상관관계를 분석
